@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /previa-n6.html
