@@ -1,2 +1,3 @@
 User-agent: *
 Disallow: /previa-n6.html
+Disallow: /previa-t5.html
