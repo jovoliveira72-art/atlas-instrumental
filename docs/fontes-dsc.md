@@ -14,4 +14,5 @@ Informações de uso diário relatadas por quem opera o equipamento, sem identif
 - Todas as amostras, exceto o índio, são fictícias.
 - Forma do pico de fusão (dente de serra com condutância calibrada no índio, mais atraso exponencial), efeito do pó solto, recristalização da forma II e desidratação dependentes da taxa e do cadinho, ruído, deriva sem purga e forma da decomposição.
 - 3D: interior esquemático; a tampa da célula vai para o lado durante a carga; massas do visor da balança fictícias.
+- Anatomia do sinal (Tg, cristalização a frio, fusão) e duas formas com recristalização: formas simplificadas escolhidas para ensinar (degrau suave na Tg, curva em S na cristalização, reta seguida de volta exponencial na fusão); temperaturas e proporções fictícias. A explicação física (calor latente, capacidade calorífica, cristalização cinética, onset independente da massa) segue a literatura de análise térmica; os números não vêm de dados reais.
 - A equação Tzero e os nomes das variáveis do TRIOS na jornada foram escritos a partir da literatura da TA e merecem conferência.
