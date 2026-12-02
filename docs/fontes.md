@@ -105,3 +105,8 @@ Exemplo didático escolhido pelo projeto (1000 partículas de 1 µm e uma partí
 - Mistura didática de duas lognormais em volume: finos com mediana 8 µm (σg 1,6) e grossos com mediana 150 µm (σg 1,5). Valores fictícios, escolhidos para os picos ficarem bem separados.
 - Dv10, Dv50 e Dv90 são calculados sobre a curva somada, como no software. "Vale" quer dizer que a frequência no Dv50 é menor que 15% do pico mais alto; é um critério só para o texto da tela.
 - Pontos para a revisão técnica: os critérios para descartar artefatos (ultrassom ou pressão para aglomerados, desgaseificação para bolhas, índice de refração e resíduo para picos finos fantasma) e a menção aos modelos de análise do software (uso geral e múltiplos modos estreitos).
+
+### Etapa "De onde vem o segundo pico"
+- Cada causa tem três partes: o mecanismo (desenho esquemático animado), o efeito na curva (picos ilustrativos, sem cálculo) e três textos curtos (por quê, é ruim, como confirmar).
+- Via úmida: mistura, moagem incompleta, aglomerados, crescimento de cristais, bolhas e modelo óptico. Via seca: sem bolhas e sem crescimento no dispersante.
+- Para a revisão técnica: a classificação de cada causa (real, artefato, ou os dois), os testes de confirmação, o uso de dispersante saturado contra o crescimento de cristais e o texto sobre segregação e área superficial no "Aprofundar".

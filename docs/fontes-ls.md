@@ -103,3 +103,9 @@ No laboratório: vácuo alvo, limites e "caminho do pó" (livre, vazamento, entu
 - Volume contra número: 1000 partículas de 1 µm e uma grande; as porcentagens saem da conta d³ e os picos são desenhos ilustrativos.
 - Dois picos: mistura fictícia de duas lognormais em volume (8 µm, σg 1,6; 150 µm, σg 1,5). Os percentis são calculados sobre a curva somada.
 - Para a revisão técnica: os testes de artefato. No ULM: tempo de ultrassom, bolhas e velocidade da bomba, diluente desgaseificado. No Tornado: comparação com a medição úmida, porque ele não tem ultrassom. Em ambos: troca de modelo óptico e resíduo.
+
+### Etapa "De onde vem o segundo pico"
+- Cada causa tem três partes: o mecanismo (desenho esquemático animado), o efeito na curva (picos ilustrativos, sem cálculo) e três textos curtos (por quê, é ruim, como confirmar).
+- Via úmida: mistura, moagem incompleta, aglomerados, crescimento de cristais, bolhas e modelo óptico. Via seca: sem bolhas e sem crescimento no dispersante.
+- Para a revisão técnica: a classificação de cada causa (real, artefato, ou os dois), os testes de confirmação, o uso de dispersante saturado contra o crescimento de cristais e o texto sobre segregação e área superficial no "Aprofundar".
+- No Tornado, "aumentar a energia de dispersão" é limitado: o vácuo é condição do método. A referência continua sendo a comparação com a via úmida.
