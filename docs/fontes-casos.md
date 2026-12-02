@@ -16,6 +16,24 @@ Prévia (v0.1), fora do índice, pendente de revisão técnica.
 - Papéis: DRX, DSC e PSD discriminam (a PSD, por descartar tamanho como causa); microscopia, BET, TGA e solubilidade apoiam; repetir a dissolução é desnecessário.
 - Para a revisão técnica: se a ação correta (não usar o IFA novo até ele entregar a mesma forma e incluir DRX na especificação) é a que o setor daria; se convém mencionar o risco de a forma metaestável do fornecedor atual se converter na estocagem.
 
+## Casos 3, 4 e 5 (v0.4)
+Inspirados em casos publicados (ver o catálogo no repositório-fonte); IFAs, pessoas e números são fictícios.
+
+**Caso 3, o micronizado que cresceu.** Base: regiões amorfas geradas na micronização recristalizam e fazem as partículas crescerem (salbutamol, literatura de inalação).
+- A retenção seca mantém o amorfo, com exoterma de recristalização no DSC; o estoque úmido já recristalizou e tem aglomerados duros, que resistem ao ultrassom.
+- O DRX é tratado como pouco sensível a baixo teor de amorfo.
+- A exoterma (12 J/g) foi aumentada para ficar visível no gráfico; num pó com pouco amorfo ela costuma ser menor.
+
+**Caso 4, dissolução caindo e teor perfeito.** Base: desproporcionamento de sais cloridrato de bases fracas com estearato de magnésio e croscarmelose, mediado por umidade (pioglitazona HCl e estudos de excipientes).
+- O DRX do comprimido mostra a base livre crescendo. O HPLC não vê nada, porque sal e base viram a mesma molécula em solução.
+- O pH da suspensão e o DSC do comprimido moído são indícios.
+- A ação correta (trocar excipientes básicos, acidificante, acompanhamento por DRX, barreira à umidade) segue as estratégias publicadas; validar com o setor.
+
+**Caso 5, é só secar?** Base: anidro que vira di-hidrato com a umidade (carbamazepina e outros).
+- A TGA mostra um degrau de 9,8%, que corresponde a 2 mol de água para massa molar de 330 g/mol (conta no texto).
+- O DRX mostra um padrão novo, e a alíquota seca não volta à forma original.
+- O retorno de que secar não resolve é uma generalização que depende do sistema; validar com o setor.
+
 ## Retorno e rubrica (v0.2)
 - Cada ensaio gera achados neutros. Na conclusão, a pessoa só pode citar os achados do e-mail e dos ensaios que pediu. O site monta o e-mail de retorno com a causa, as evidências citadas e a ação, e a solicitante responde conforme a ação escolhida.
 - Pesos (a validar): causa 35, evidências 25, ação 15, ensaios que discriminam 10, sem desnecessários 7,5, tempo 7,5.

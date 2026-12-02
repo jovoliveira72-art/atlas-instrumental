@@ -16,7 +16,7 @@
     "titulo": "Estudos de caso",
     "subtitulo": "Investigações da pré-formulação",
     "aviso": "Casos fictícios, para treino: IFA, fabricantes, pessoas e números são inventados. Não use como referência de resultado.",
-    "versao": "v0.3 · conteúdo pendente de revisão técnica"
+    "versao": "v0.4 · conteúdo pendente de revisão técnica"
   },
   "casos": [
     {
@@ -1013,6 +1013,1250 @@
           "retorno": "Repetimos com outro analista: 57% de novo. Perdemos dois dias e continuamos sem saber o que fazer com o fornecedor."
         }
       ]
+    },
+    {
+      "id": "micronizado",
+      "titulo": "O micronizado que cresceu no almoxarifado",
+      "resumo": "O IFA Z micronizado foi aprovado na liberação e reprovou no tamanho de partícula quatro semanas depois.",
+      "email": {
+        "de": "Juliana Prado · Controle de Qualidade",
+        "para": "Pré-Formulação",
+        "assunto": "IFA Z micronizado: Dv90 fora após 4 semanas",
+        "corpo": [
+          "Oi, pessoal.",
+          "Recebemos um lote do IFA Z micronizado. Na liberação, o Dv90 deu 6,8 µm (especificação: no máximo 10 µm). Quatro semanas depois, a produção pediu reanálise antes de usar, e o Dv90 deu 26 µm.",
+          "O lote ficou no saco plástico original, no almoxarifado sem controle de umidade. A amostra de retenção, guardada em frasco fechado com dessecante, ainda está disponível. O fornecedor diz que entregou conforme e que o problema é do nosso método.",
+          "Podem descobrir quem tem razão e o que fazemos com o lote?",
+          "Obrigada,\nJuliana"
+        ],
+        "tabela": {
+          "cab": [
+            "Ensaio",
+            "Na liberação",
+            "Após 4 semanas (saco)"
+          ],
+          "linhas": [
+            [
+              "Dv90 (≤ 10 µm)",
+              "6,8 µm",
+              "26 µm"
+            ],
+            [
+              "Teor (98,0–102,0%)",
+              "99,5%",
+              "99,4%"
+            ],
+            [
+              "Água por Karl Fischer (≤ 1,0%)",
+              "0,3%",
+              "0,4%"
+            ]
+          ]
+        },
+        "achados": [
+          {
+            "id": "m_dv90",
+            "texto": "Dv90 passou de 6,8 para 26 µm em quatro semanas no saco"
+          },
+          {
+            "id": "m_teor",
+            "texto": "Teor e água praticamente iguais nos dois momentos"
+          },
+          {
+            "id": "m_arm",
+            "texto": "O lote ficou em saco plástico, sem controle de umidade; a retenção ficou com dessecante"
+          }
+        ]
+      },
+      "amostras": [
+        {
+          "id": "R",
+          "nome": "Retenção (dessecante)",
+          "cor": "#4aa8ff"
+        },
+        {
+          "id": "E",
+          "nome": "Estoque (saco, 4 semanas)",
+          "cor": "#e9b44c"
+        }
+      ],
+      "hipoteses": [
+        {
+          "id": "h1",
+          "texto": "Aglomerados frouxos: a dispersão do método de PSD não foi suficiente"
+        },
+        {
+          "id": "h2",
+          "texto": "Regiões amorfas geradas na micronização recristalizaram e soldaram as partículas"
+        },
+        {
+          "id": "h3",
+          "texto": "O IFA formou um hidrato com a umidade do almoxarifado"
+        },
+        {
+          "id": "h4",
+          "texto": "O fornecedor misturou material não micronizado no lote"
+        },
+        {
+          "id": "h5",
+          "texto": "O IFA mudou de forma cristalina"
+        },
+        {
+          "id": "h6",
+          "texto": "A amostragem do saco não foi representativa"
+        }
+      ],
+      "causa": "h2",
+      "ensaios": [
+        {
+          "id": "psd",
+          "nome": "Tamanho de partícula (difração laser)",
+          "dias": 1,
+          "tipo": "psd",
+          "papel": "discrimina",
+          "modulo": {
+            "href": "mastersizer-3000.html",
+            "nome": "Mastersizer 3000"
+          },
+          "achados": [
+            {
+              "id": "psd_us",
+              "texto": "O pico grosso do estoque não diminui nem com o dobro do tempo de ultrassom"
+            },
+            {
+              "id": "psd_bi",
+              "texto": "Estoque com dois picos; retenção com um só, fino"
+            }
+          ],
+          "dados": {
+            "R": [
+              [
+                3.2,
+                1.0,
+                1.8
+              ]
+            ],
+            "E": [
+              [
+                3.4,
+                0.6,
+                1.9
+              ],
+              [
+                18,
+                0.4,
+                1.7
+              ]
+            ]
+          },
+          "leitura": "Retenção: Dv50 3,2 µm, Dv90 6,8 µm, um pico só. Estoque: Dv50 6,1 µm, Dv90 26 µm, com um segundo pico perto de 18 µm. Repetida com o dobro do tempo de ultrassom, a curva do estoque não mudou.",
+          "interpretacao": "A retenção continua dentro da especificação, então o lote saiu conforme do fornecedor. O pico grosso do estoque resiste a mais energia de dispersão: não são aglomerados frouxos, são aglomerados duros, com partículas unidas. Isso enfraquece a hipótese de erro de método."
+        },
+        {
+          "id": "dsc",
+          "nome": "Calorimetria (DSC)",
+          "dias": 1,
+          "tipo": "dsc",
+          "papel": "discrimina",
+          "modulo": {
+            "href": "dsc-2500.html",
+            "nome": "DSC 2500"
+          },
+          "achados": [
+            {
+              "id": "dsc_exo",
+              "texto": "Retenção com uma exoterma pequena em torno de 95 °C, ausente no estoque"
+            }
+          ],
+          "dados": {
+            "R": [
+              [
+                95,
+                -12,
+                3
+              ],
+              [
+                178,
+                104,
+                2.2
+              ]
+            ],
+            "E": [
+              [
+                178,
+                106,
+                2.2
+              ]
+            ]
+          },
+          "leitura": "Retenção: uma exoterma pequena (cerca de 12 J/g) em torno de 95 °C e a fusão em 178 °C. Estoque: só a fusão em 178 °C, sem exoterma.",
+          "interpretacao": "A exoterma antes da fusão é a recristalização de material amorfo. Ela existe na retenção, guardada seca, e sumiu no estoque: o amorfo do estoque já recristalizou com a umidade. Ao recristalizar na superfície, ele forma pontes que soldam as partículas, por isso o pó cresceu."
+        },
+        {
+          "id": "drx",
+          "nome": "Difração de raios X (DRX)",
+          "dias": 1,
+          "tipo": "drx",
+          "papel": "apoia",
+          "modulo": {
+            "href": "d2-phaser.html",
+            "nome": "D2 PHASER"
+          },
+          "achados": [
+            {
+              "id": "drx_igual",
+              "texto": "Mesmas posições de pico na retenção e no estoque"
+            }
+          ],
+          "dados": {
+            "R": [
+              [
+                9.8,
+                45
+              ],
+              [
+                13.1,
+                100
+              ],
+              [
+                16.7,
+                40
+              ],
+              [
+                19.4,
+                70
+              ],
+              [
+                21.9,
+                35
+              ],
+              [
+                24.6,
+                50
+              ],
+              [
+                27.3,
+                25
+              ],
+              [
+                20.0,
+                8,
+                4
+              ]
+            ],
+            "E": [
+              [
+                9.8,
+                47
+              ],
+              [
+                13.1,
+                100
+              ],
+              [
+                16.7,
+                42
+              ],
+              [
+                19.4,
+                72
+              ],
+              [
+                21.9,
+                36
+              ],
+              [
+                24.6,
+                52
+              ],
+              [
+                27.3,
+                26
+              ]
+            ]
+          },
+          "leitura": "Mesmos picos nas mesmas posições. Na retenção, a linha de base fica um pouco elevada entre 15° e 25°; no estoque, não.",
+          "interpretacao": "Mesma forma cristalina: descarta hidrato e polimorfo. A elevação discreta da linha de base na retenção é coerente com um pouco de amorfo, mas o DRX é pouco sensível a baixos teores de amorfo: sozinho, não prova nem descarta."
+        },
+        {
+          "id": "bet",
+          "nome": "Área superficial (BET)",
+          "dias": 2,
+          "tipo": "cartao",
+          "papel": "apoia",
+          "achados": [
+            {
+              "id": "bet_cai",
+              "texto": "Área superficial do estoque bem menor que a da retenção (2,9 contra 4,8 m²/g)"
+            }
+          ],
+          "dados": {
+            "cab": [
+              "",
+              "Retenção",
+              "Estoque"
+            ],
+            "linhas": [
+              [
+                "Área superficial (m²/g)",
+                "4,8",
+                "2,9"
+              ]
+            ]
+          },
+          "leitura": "A área superficial do estoque é cerca de 40% menor.",
+          "interpretacao": "Partículas soldadas perdem a superfície dos contatos: a área cai. Coerente com sinterização, mas também com qualquer crescimento de partícula; não diz o porquê."
+        },
+        {
+          "id": "micro",
+          "nome": "Microscopia óptica",
+          "dias": 1,
+          "tipo": "cartao",
+          "papel": "apoia",
+          "achados": [
+            {
+              "id": "mic_pontes",
+              "texto": "Estoque com aglomerados que não se desfazem ao pressionar a lamínula"
+            }
+          ],
+          "dados": {
+            "cab": [
+              "",
+              "Retenção",
+              "Estoque"
+            ],
+            "linhas": [
+              [
+                "Partículas",
+                "soltas, 1–8 µm",
+                "soltas e em aglomerados de 10–40 µm"
+              ],
+              [
+                "Aglomerados ao pressionar a lamínula",
+                "não há",
+                "não se desfazem"
+              ]
+            ]
+          },
+          "leitura": "O estoque tem aglomerados que resistem à pressão na lamínula; a retenção tem partículas soltas.",
+          "interpretacao": "Aglomerados duros, com partículas unidas, combinam com recristalização na superfície. Confirma o que a PSD com mais ultrassom mostrou."
+        },
+        {
+          "id": "tga",
+          "nome": "Termogravimetria (TGA)",
+          "dias": 1,
+          "tipo": "tga",
+          "papel": "desnecessario",
+          "modulo": {
+            "href": "tga-dsc-3.html",
+            "nome": "TGA/DSC 3+"
+          },
+          "achados": [
+            {
+              "id": "tga_igual",
+              "texto": "Perda de massa abaixo de 0,5% até 150 °C nas duas"
+            }
+          ],
+          "dados": {
+            "R": [
+              [
+                60,
+                0.3,
+                30
+              ],
+              [
+                255,
+                60,
+                18
+              ]
+            ],
+            "E": [
+              [
+                60,
+                0.4,
+                30
+              ],
+              [
+                255,
+                60,
+                18
+              ]
+            ]
+          },
+          "leitura": "Perdas pequenas e iguais até 150 °C; decomposição igual.",
+          "interpretacao": "Confirma o Karl Fischer do e-mail: não há hidrato. Mas o DRX já descartava hidrato com mais informação, e a água já vinha no e-mail."
+        }
+      ],
+      "argumento": {
+        "grupos": [
+          {
+            "nome": "mostrar que havia amorfo e que ele recristalizou (DSC)",
+            "achados": [
+              "dsc_exo"
+            ]
+          },
+          {
+            "nome": "descartar aglomerado frouxo e erro de método (PSD com mais ultrassom ou microscopia)",
+            "achados": [
+              "psd_us",
+              "mic_pontes"
+            ]
+          }
+        ],
+        "contra": [
+          "tga_igual"
+        ]
+      },
+      "acoes": [
+        {
+          "id": "a1",
+          "pontos": 1,
+          "texto": "O lote saiu conforme e mudou na estocagem: pedir ao fornecedor um condicionamento após a micronização (exposição controlada à umidade e secagem) e estocar o micronizado protegido da umidade. Este lote não serve como está.",
+          "retorno": "Faz sentido: a retenção seca continua boa. Pedimos ao fornecedor o condicionamento e trocamos a embalagem para saco aluminizado com dessecante. O lote atual vai para avaliação de reprocesso."
+        },
+        {
+          "id": "a2",
+          "pontos": 0,
+          "texto": "Reprovar o lote e devolver ao fornecedor por não conformidade de tamanho.",
+          "retorno": "O fornecedor respondeu com a nossa própria retenção dentro da especificação: o lote saiu conforme. Sem mudar a estocagem, o próximo lote deve crescer do mesmo jeito."
+        },
+        {
+          "id": "a3",
+          "pontos": 0.25,
+          "texto": "Re-micronizar o lote e usar.",
+          "retorno": "Re-micronizamos: o Dv90 voltou para 7 µm, mas três semanas depois estava em 21 µm de novo. A moagem gera amorfo outra vez."
+        },
+        {
+          "id": "a4",
+          "pontos": 0,
+          "texto": "Aumentar o tempo de ultrassom do método de PSD até o resultado voltar à especificação.",
+          "retorno": "Nem com o dobro do ultrassom voltou. E mudar o método até o lote passar não seria aceito por ninguém."
+        }
+      ]
+    },
+    {
+      "id": "desproporcionamento",
+      "titulo": "Dissolução caindo, teor perfeito",
+      "resumo": "O comprimido do IFA W (cloridrato) perde dissolução na estabilidade acelerada, mas teor e impurezas não mudam.",
+      "email": {
+        "de": "Marcos Teles · Estabilidade",
+        "para": "Pré-Formulação",
+        "assunto": "IFA W comprimidos: dissolução caindo no acelerado",
+        "corpo": [
+          "Olá.",
+          "No estudo de estabilidade acelerada (40 °C/75% UR, blister de PVC) do comprimido de IFA W cloridrato, a dissolução está caindo, enquanto teor e impurezas continuam perfeitos (tabela abaixo). Na longa duração (25 °C/60% UR), em 3 meses, a dissolução está em 88%.",
+          "A fórmula tem 25% de IFA W cloridrato, celulose microcristalina, croscarmelose sódica e 1,5% de estearato de magnésio. O IFA W é uma base fraca.",
+          "Já conferimos o método de dissolução, e está tudo certo. O que está acontecendo?",
+          "Abraço,\nMarcos"
+        ],
+        "tabela": {
+          "cab": [
+            "Ensaio (especificação)",
+            "Inicial",
+            "1 mês",
+            "3 meses"
+          ],
+          "linhas": [
+            [
+              "Dissolução em 30 min (≥ 75%)",
+              "92%",
+              "81%",
+              "64%"
+            ],
+            [
+              "Teor (95,0–105,0%)",
+              "99,8%",
+              "99,7%",
+              "99,5%"
+            ],
+            [
+              "Impurezas totais (≤ 1,0%)",
+              "0,21%",
+              "0,22%",
+              "0,23%"
+            ]
+          ]
+        },
+        "achados": [
+          {
+            "id": "m_quim",
+            "texto": "Teor e impurezas estáveis em 3 meses: o IFA não degradou"
+          },
+          {
+            "id": "m_cond",
+            "texto": "A queda aparece no acelerado (40 °C/75% UR), não na longa duração"
+          },
+          {
+            "id": "m_form",
+            "texto": "Sal cloridrato de base fraca com estearato de magnésio e croscarmelose na fórmula"
+          }
+        ]
+      },
+      "amostras": [
+        {
+          "id": "T0",
+          "nome": "Inicial",
+          "cor": "#4aa8ff"
+        },
+        {
+          "id": "T3",
+          "nome": "3 meses, 40 °C/75% UR",
+          "cor": "#e9b44c"
+        }
+      ],
+      "hipoteses": [
+        {
+          "id": "h1",
+          "texto": "O sal voltou à base livre, menos solúvel (desproporcionamento)"
+        },
+        {
+          "id": "h2",
+          "texto": "O IFA está degradando quimicamente"
+        },
+        {
+          "id": "h3",
+          "texto": "O comprimido endureceu e demora mais para desintegrar"
+        },
+        {
+          "id": "h4",
+          "texto": "O sal mudou de forma cristalina"
+        },
+        {
+          "id": "h5",
+          "texto": "O sal formou um hidrato"
+        },
+        {
+          "id": "h6",
+          "texto": "O método de dissolução está variando"
+        }
+      ],
+      "causa": "h1",
+      "ensaios": [
+        {
+          "id": "drx",
+          "nome": "Difração de raios X do comprimido moído",
+          "dias": 1,
+          "tipo": "drx",
+          "papel": "discrimina",
+          "modulo": {
+            "href": "d2-phaser.html",
+            "nome": "D2 PHASER"
+          },
+          "achados": [
+            {
+              "id": "drx_base",
+              "texto": "Picos novos em 3 meses (6,1°, 12,3° e 18,5°), iguais aos da base livre; picos do sal menores"
+            }
+          ],
+          "dados": {
+            "T0": [
+              [
+                9.6,
+                60
+              ],
+              [
+                14.2,
+                100
+              ],
+              [
+                19.1,
+                45
+              ],
+              [
+                25.8,
+                35
+              ],
+              [
+                27.4,
+                30
+              ],
+              [
+                15.5,
+                14,
+                1.0
+              ],
+              [
+                22.4,
+                30,
+                1.0
+              ]
+            ],
+            "T3": [
+              [
+                9.6,
+                36.0
+              ],
+              [
+                14.2,
+                60.0
+              ],
+              [
+                19.1,
+                27.0
+              ],
+              [
+                25.8,
+                21.0
+              ],
+              [
+                27.4,
+                18.0
+              ],
+              [
+                15.5,
+                14,
+                1.0
+              ],
+              [
+                22.4,
+                30,
+                1.0
+              ],
+              [
+                6.1,
+                40
+              ],
+              [
+                12.3,
+                32
+              ],
+              [
+                18.5,
+                26
+              ]
+            ]
+          },
+          "leitura": "No inicial, só os picos do sal e as bandas largas da celulose. Em 3 meses, aparecem picos novos em 6,1°, 12,3° e 18,5°, que coincidem com o padrão de referência da base livre do IFA W, e os picos do sal diminuem.",
+          "interpretacao": "A base livre cristalina está se formando dentro do comprimido: o sal está se desproporcionando. A base livre é bem menos solúvel, o que explica a dissolução caindo. Como a molécula é a mesma, o HPLC não vê nada: o teor fica perfeito."
+        },
+        {
+          "id": "dureza",
+          "nome": "Dureza e desintegração",
+          "dias": 1,
+          "tipo": "cartao",
+          "papel": "discrimina",
+          "achados": [
+            {
+              "id": "dur_igual",
+              "texto": "Dureza e tempo de desintegração praticamente iguais"
+            }
+          ],
+          "dados": {
+            "cab": [
+              "",
+              "Inicial",
+              "3 meses"
+            ],
+            "linhas": [
+              [
+                "Dureza (N)",
+                "82",
+                "85"
+              ],
+              [
+                "Desintegração",
+                "4 min",
+                "5 min"
+              ]
+            ]
+          },
+          "leitura": "Dureza e desintegração quase não mudaram.",
+          "interpretacao": "Descarta endurecimento do comprimido como causa: ele desintegra igual, o problema é o que está dentro dele."
+        },
+        {
+          "id": "ph",
+          "nome": "pH de uma suspensão do comprimido moído",
+          "dias": 1,
+          "tipo": "cartao",
+          "papel": "apoia",
+          "achados": [
+            {
+              "id": "ph_sobe",
+              "texto": "pH da suspensão subiu de 3,1 para 4,6 em 3 meses"
+            }
+          ],
+          "dados": {
+            "cab": [
+              "",
+              "Inicial",
+              "3 meses"
+            ],
+            "linhas": [
+              [
+                "pH (suspensão a 10%)",
+                "3,1",
+                "4,6"
+              ]
+            ]
+          },
+          "leitura": "O pH da suspensão do comprimido moído subiu.",
+          "interpretacao": "O sal perde o ácido (HCl) para os excipientes básicos, e o microambiente fica menos ácido: coerente com o desproporcionamento, mas sozinho não mostra a base livre."
+        },
+        {
+          "id": "dsc",
+          "nome": "Calorimetria (DSC) do comprimido moído",
+          "dias": 1,
+          "tipo": "dsc",
+          "papel": "apoia",
+          "modulo": {
+            "href": "dsc-2500.html",
+            "nome": "DSC 2500"
+          },
+          "achados": [
+            {
+              "id": "dsc_134",
+              "texto": "Endoterma nova em torno de 134 °C em 3 meses"
+            }
+          ],
+          "dados": {
+            "T0": [
+              [
+                205,
+                40,
+                3
+              ]
+            ],
+            "T3": [
+              [
+                134,
+                12,
+                2.5
+              ],
+              [
+                205,
+                24,
+                3
+              ]
+            ]
+          },
+          "leitura": "Inicial: a fusão do sal em torno de 205 °C. Em 3 meses: uma endoterma nova em torno de 134 °C (a base livre de referência funde em 134 °C) e a fusão do sal menor.",
+          "interpretacao": "Aponta para a base livre, mas DSC de comprimido moído tem excipientes que também dão eventos e podem interagir no aquecimento: é um indício, e o DRX é que confirma."
+        },
+        {
+          "id": "tga",
+          "nome": "Termogravimetria (TGA) do comprimido moído",
+          "dias": 1,
+          "tipo": "tga",
+          "papel": "apoia",
+          "modulo": {
+            "href": "tga-dsc-3.html",
+            "nome": "TGA/DSC 3+"
+          },
+          "achados": [
+            {
+              "id": "tga_agua",
+              "texto": "Perda até 120 °C subiu de 2,1% para 3,4%"
+            }
+          ],
+          "dados": {
+            "T0": [
+              [
+                70,
+                2.1,
+                30
+              ],
+              [
+                240,
+                30,
+                25
+              ]
+            ],
+            "T3": [
+              [
+                70,
+                3.4,
+                30
+              ],
+              [
+                240,
+                30,
+                25
+              ]
+            ]
+          },
+          "leitura": "Mais água no comprimido de 3 meses.",
+          "interpretacao": "O comprimido absorveu água no acelerado, e a água é o meio em que o desproporcionamento acontece. Mas mostra só a água, não a base livre."
+        },
+        {
+          "id": "hplc",
+          "nome": "Pedir ao analítico nova análise de teor e impurezas",
+          "dias": 3,
+          "tipo": "cartao",
+          "papel": "desnecessario",
+          "achados": [
+            {
+              "id": "hplc_igual",
+              "texto": "Reanálise por HPLC igual à do estudo"
+            }
+          ],
+          "dados": {
+            "cab": [
+              "",
+              "Inicial",
+              "3 meses"
+            ],
+            "linhas": [
+              [
+                "Teor",
+                "99,8%",
+                "99,6%"
+              ],
+              [
+                "Impurezas totais",
+                "0,21%",
+                "0,23%"
+              ]
+            ]
+          },
+          "leitura": "Iguais aos do e-mail.",
+          "interpretacao": "O HPLC dissolve a amostra: sal e base livre viram a mesma molécula em solução. Ele não tem como ver o desproporcionamento, e os resultados já estavam no e-mail."
+        }
+      ],
+      "argumento": {
+        "grupos": [
+          {
+            "nome": "mostrar a base livre se formando (DRX)",
+            "achados": [
+              "drx_base"
+            ]
+          },
+          {
+            "nome": "descartar degradação química e endurecimento (e-mail, dureza)",
+            "achados": [
+              "m_quim",
+              "dur_igual"
+            ]
+          }
+        ],
+        "contra": [
+          "hplc_igual"
+        ]
+      },
+      "acoes": [
+        {
+          "id": "a1",
+          "pontos": 1,
+          "texto": "Reformular para conter o desproporcionamento: avaliar trocar o estearato de magnésio e a croscarmelose por excipientes sem caráter básico e incluir um acidificante; acompanhar a base livre por DRX na estabilidade e, até lá, usar embalagem de alta barreira à umidade.",
+          "retorno": "Ótimo, agora sabemos o que medir. Vamos montar as variantes de lubrificante e acidificante com acompanhamento por DRX, e já pedimos o blister alumínio-alumínio para os lotes de estudo."
+        },
+        {
+          "id": "a2",
+          "pontos": 0,
+          "texto": "Nada a mudar: teor e impurezas estão estáveis; a dissolução deve estar sendo afetada pelo método.",
+          "retorno": "Mas nós já tínhamos conferido o método... Em 6 meses, a dissolução chegou a 52%. O estudo foi reprovado."
+        },
+        {
+          "id": "a3",
+          "pontos": 0.25,
+          "texto": "Trocar só a embalagem para alumínio-alumínio.",
+          "retorno": "Com alumínio-alumínio, a queda ficou mais lenta (74% em 3 meses), mas continua. A causa está na fórmula; a embalagem só reduz a água disponível."
+        },
+        {
+          "id": "a4",
+          "pontos": 0,
+          "texto": "Aumentar a croscarmelose para acelerar a desintegração.",
+          "retorno": "Com mais croscarmelose, a queda ficou mais rápida: 58% em 3 meses. A croscarmelose é um dos excipientes básicos que alimentam o problema."
+        }
+      ]
+    },
+    {
+      "id": "hidrato",
+      "titulo": "Água fora da especificação: é só secar?",
+      "resumo": "O IFA V anidro reprovou no Karl Fischer no reteste, e o fornecedor sugere secar o lote em estufa.",
+      "email": {
+        "de": "Paulo Henrique · Almoxarifado e Reteste",
+        "para": "Pré-Formulação",
+        "assunto": "IFA V: água 9,8% no reteste, fornecedor sugere secar",
+        "corpo": [
+          "Bom dia.",
+          "No reteste do IFA V (anidro), o Karl Fischer deu 9,8%, contra 0,2% na liberação (especificação: no máximo 0,5%). O tambor ficou 8 meses no almoxarifado, que não é climatizado, e foi aberto várias vezes para retirada parcial.",
+          "O fornecedor disse que é umidade de superfície e que basta secar em estufa a 105 °C até o KF voltar. A amostra de retenção da liberação, em frasco fechado, ainda está disponível.",
+          "Podemos secar e usar? A massa molar do IFA V é 330 g/mol.",
+          "Paulo"
+        ],
+        "tabela": {
+          "cab": [
+            "Ensaio (especificação)",
+            "Liberação",
+            "Reteste (8 meses)"
+          ],
+          "linhas": [
+            [
+              "Água por Karl Fischer (≤ 0,5%)",
+              "0,2%",
+              "9,8%"
+            ],
+            [
+              "Teor, base anidra (98,0–102,0%)",
+              "99,6%",
+              "99,5%"
+            ],
+            [
+              "Aspecto",
+              "pó branco solto",
+              "pó branco com torrões"
+            ]
+          ]
+        },
+        "achados": [
+          {
+            "id": "m_kf",
+            "texto": "Água subiu de 0,2% para 9,8% em 8 meses"
+          },
+          {
+            "id": "m_teor",
+            "texto": "Teor em base anidra igual: não há degradação"
+          },
+          {
+            "id": "m_mm",
+            "texto": "Massa molar do IFA V: 330 g/mol"
+          }
+        ]
+      },
+      "amostras": [
+        {
+          "id": "R",
+          "nome": "Retenção (liberação)",
+          "cor": "#4aa8ff"
+        },
+        {
+          "id": "E",
+          "nome": "Tambor (8 meses)",
+          "cor": "#e9b44c"
+        }
+      ],
+      "hipoteses": [
+        {
+          "id": "h1",
+          "texto": "Umidade só adsorvida na superfície: secar resolve"
+        },
+        {
+          "id": "h2",
+          "texto": "O IFA formou um hidrato: a água entrou na rede cristalina"
+        },
+        {
+          "id": "h3",
+          "texto": "Erro no Karl Fischer do reteste"
+        },
+        {
+          "id": "h4",
+          "texto": "O IFA degradou por hidrólise"
+        },
+        {
+          "id": "h5",
+          "texto": "O tambor foi contaminado com outro material"
+        },
+        {
+          "id": "h6",
+          "texto": "O IFA mudou para outro polimorfo anidro"
+        }
+      ],
+      "causa": "h2",
+      "ensaios": [
+        {
+          "id": "tga",
+          "nome": "Termogravimetria (TGA)",
+          "dias": 1,
+          "tipo": "tga",
+          "papel": "discrimina",
+          "modulo": {
+            "href": "tga-dsc-3.html",
+            "nome": "TGA/DSC 3+"
+          },
+          "achados": [
+            {
+              "id": "tga_degrau",
+              "texto": "Degrau único de 9,8% entre 70 e 110 °C, que corresponde a 2 mol de água por mol de IFA"
+            }
+          ],
+          "dados": {
+            "R": [
+              [
+                60,
+                0.2,
+                30
+              ],
+              [
+                260,
+                55,
+                18
+              ]
+            ],
+            "E": [
+              [
+                90,
+                9.8,
+                22
+              ],
+              [
+                260,
+                50,
+                18
+              ]
+            ]
+          },
+          "leitura": "Retenção: praticamente nenhuma perda até 200 °C. Tambor: um degrau único e bem definido de 9,8% entre 70 e 110 °C.",
+          "interpretacao": "Água de superfície sai aos poucos, desde o começo do aquecimento. Um degrau nítido, numa faixa definida, é água presa na rede. E 9,8% é exatamente 2 mol de água: 2 × 18 / (330 + 36) = 9,8%. A estequiometria inteira é a assinatura de um di-hidrato."
+        },
+        {
+          "id": "drx",
+          "nome": "Difração de raios X (DRX)",
+          "dias": 1,
+          "tipo": "drx",
+          "papel": "discrimina",
+          "modulo": {
+            "href": "d2-phaser.html",
+            "nome": "D2 PHASER"
+          },
+          "achados": [
+            {
+              "id": "drx_novo",
+              "texto": "DRX do tambor com padrão diferente do da retenção"
+            }
+          ],
+          "dados": {
+            "R": [
+              [
+                8.2,
+                55
+              ],
+              [
+                12.9,
+                100
+              ],
+              [
+                16.4,
+                45
+              ],
+              [
+                20.3,
+                70
+              ],
+              [
+                23.7,
+                40
+              ],
+              [
+                26.1,
+                30
+              ]
+            ],
+            "E": [
+              [
+                7.1,
+                70
+              ],
+              [
+                10.8,
+                45
+              ],
+              [
+                14.3,
+                100
+              ],
+              [
+                17.9,
+                60
+              ],
+              [
+                21.5,
+                50
+              ],
+              [
+                25.2,
+                35
+              ],
+              [
+                28.6,
+                25
+              ]
+            ]
+          },
+          "leitura": "O padrão do tambor é outro: picos em posições diferentes das da retenção.",
+          "interpretacao": "Água adsorvida não muda a rede cristalina; um hidrato muda. O DRX diferente confirma que a água entrou na estrutura."
+        },
+        {
+          "id": "seca",
+          "nome": "Secar uma alíquota a 105 °C por 2 h e repetir KF e DRX",
+          "dias": 2,
+          "tipo": "cartao",
+          "papel": "discrimina",
+          "achados": [
+            {
+              "id": "sec_drx",
+              "texto": "Depois de secar, o KF volta a 0,3%, mas o DRX não volta ao da retenção: picos alargados e outro padrão"
+            }
+          ],
+          "dados": {
+            "cab": [
+              "",
+              "Alíquota seca"
+            ],
+            "linhas": [
+              [
+                "Água por Karl Fischer",
+                "0,3%"
+              ],
+              [
+                "DRX",
+                "diferente da retenção, picos alargados, halo discreto"
+              ]
+            ]
+          },
+          "leitura": "A secagem tirou a água, mas o material seco não é o da liberação: o DRX mostra outro padrão, com picos alargados.",
+          "interpretacao": "Ao perder a água de cristalização, o hidrato não volta necessariamente à forma original: pode virar outra forma anidra ou um material parcialmente desordenado. Secar acerta o KF e deixa um IFA diferente do registrado."
+        },
+        {
+          "id": "dsc",
+          "nome": "Calorimetria (DSC)",
+          "dias": 1,
+          "tipo": "dsc",
+          "papel": "apoia",
+          "modulo": {
+            "href": "dsc-2500.html",
+            "nome": "DSC 2500"
+          },
+          "achados": [
+            {
+              "id": "dsc_desid",
+              "texto": "Endoterma larga em torno de 95 °C no tambor, antes da fusão"
+            }
+          ],
+          "dados": {
+            "R": [
+              [
+                190,
+                92,
+                2.2
+              ]
+            ],
+            "E": [
+              [
+                95,
+                160,
+                8
+              ],
+              [
+                190,
+                80,
+                2.4
+              ]
+            ]
+          },
+          "leitura": "Retenção: só a fusão em 190 °C. Tambor: uma endoterma larga em torno de 95 °C e depois a fusão.",
+          "interpretacao": "A endoterma larga é a saída da água. Indica água, mas não separa sozinha água de rede de água de superfície: a TGA (degrau e estequiometria) e o DRX fazem isso."
+        },
+        {
+          "id": "hplc",
+          "nome": "Pedir ao CQ impurezas por HPLC",
+          "dias": 3,
+          "tipo": "cartao",
+          "papel": "apoia",
+          "achados": [
+            {
+              "id": "hplc_igual",
+              "texto": "Impurezas iguais às da liberação"
+            }
+          ],
+          "dados": {
+            "cab": [
+              "",
+              "Liberação",
+              "Reteste"
+            ],
+            "linhas": [
+              [
+                "Impurezas totais",
+                "0,14%",
+                "0,15%"
+              ]
+            ]
+          },
+          "leitura": "Impurezas iguais.",
+          "interpretacao": "Descarta hidrólise, mas o teor em base anidra do e-mail já apontava isso. Três dias para confirmar."
+        },
+        {
+          "id": "psd",
+          "nome": "Tamanho de partícula (difração laser)",
+          "dias": 1,
+          "tipo": "psd",
+          "papel": "desnecessario",
+          "modulo": {
+            "href": "mastersizer-3000.html",
+            "nome": "Mastersizer 3000"
+          },
+          "achados": [
+            {
+              "id": "psd_maior",
+              "texto": "Tambor um pouco mais grosso que a retenção"
+            }
+          ],
+          "dados": {
+            "R": [
+              [
+                40,
+                1.0,
+                1.9
+              ]
+            ],
+            "E": [
+              [
+                52,
+                1.0,
+                2.0
+              ]
+            ]
+          },
+          "leitura": "O material do tambor ficou um pouco mais grosso, com os torrões citados no e-mail.",
+          "interpretacao": "O tamanho mudou como consequência da água, mas não responde à pergunta: secar resolve ou não? Não ajuda a decidir."
+        }
+      ],
+      "argumento": {
+        "grupos": [
+          {
+            "nome": "mostrar água de cristalização (TGA com estequiometria ou DRX novo)",
+            "achados": [
+              "tga_degrau",
+              "drx_novo"
+            ]
+          },
+          {
+            "nome": "mostrar que secar não devolve o IFA original (alíquota seca)",
+            "achados": [
+              "sec_drx"
+            ]
+          }
+        ],
+        "contra": [
+          "psd_maior"
+        ]
+      },
+      "acoes": [
+        {
+          "id": "a1",
+          "pontos": 1,
+          "texto": "Não secar e usar: o IFA virou di-hidrato, e secar gera outra forma. Segregar o tambor como não conforme, avaliar reprocesso só por recristalização validada, e mudar a estocagem (embalagem com barreira, fracionamento para abrir menos, controle de umidade).",
+          "retorno": "Entendido. Segregamos o tambor, abrimos não conformidade de armazenagem e vamos fracionar os próximos lotes em embalagens menores com barreira. O reprocesso fica com o fornecedor, por recristalização."
+        },
+        {
+          "id": "a2",
+          "pontos": 0,
+          "texto": "Secar o lote em estufa a 105 °C até o KF voltar à especificação e liberar.",
+          "retorno": "Secamos, o KF passou, e liberamos. Dois lotes de comprimido depois, a dissolução saiu diferente do histórico, e o DRX do IFA mostrou outra forma. Abrimos desvio."
+        },
+        {
+          "id": "a3",
+          "pontos": 0.25,
+          "texto": "Reprovar e devolver o lote ao fornecedor.",
+          "retorno": "O fornecedor mostrou o laudo de liberação e a nossa retenção, ambos conformes: o problema foi a nossa armazenagem. Sem mudar a estocagem, o próximo lote vai repetir."
+        },
+        {
+          "id": "a4",
+          "pontos": 0,
+          "texto": "Repetir o Karl Fischer com outro titulador antes de decidir.",
+          "retorno": "Repetimos: 9,7%. O resultado estava certo, e a decisão atrasou mais uma semana."
+        }
+      ]
     }
   ]
 }
@@ -1509,7 +2753,7 @@ main.casos { overflow-y: auto; }
 </head>
 <body>
 <script>
-(()=>{var H=a=>a.ensaios.filter(o=>o.papel==="discrimina").reduce((o,e)=>o+e.dias,0),O=(a,o)=>[...a.email.achados,...a.ensaios.filter(e=>o.includes(e.id)).flatMap(e=>e.achados)];function N(a,{ensaios:o=[],causa:e=null,acao:s=null,citados:l=[]}){let p=a.ensaios.filter(n=>o.includes(n.id)),t=n=>a.ensaios.filter(u=>u.papel===n),i=t("discrimina"),j=t("desnecessario"),b=p.filter(n=>n.papel==="discrimina").length,q=p.filter(n=>n.papel==="desnecessario").length,h=p.reduce((n,u)=>n+u.dias,0),A=H(a),R=new Set(O(a,o).map(n=>n.id)),v=l.filter(n=>R.has(n)),{grupos:x,contra:M}=a.argumento,E=x.filter(n=>n.achados.some(u=>v.includes(u))),k=v.filter(n=>M.includes(n)).length,g=e===a.causa,S=a.acoes.find(n=>n.id===s),y=[{id:"causa",nome:"Causa correta",peso:35,obtido:g?35:0},{id:"argumento",nome:"Evid\xEAncias citadas",peso:25,obtido:g?Math.max(0,25*E.length/x.length-5*k):0,comentario:g?`${E.length} de ${x.length} pontos sustentados${k?`; ${k} achado(s) que n\xE3o sustentam a causa`:""}`:"sem causa correta, o argumento n\xE3o se sustenta"},{id:"acao",nome:"A\xE7\xE3o recomendada",peso:15,obtido:15*(S?S.pontos:0)},{id:"cobertura",nome:"Ensaios que discriminam",peso:10,obtido:i.length?10*b/i.length:10,comentario:`${b} de ${i.length}`},{id:"desnecessarios",nome:"Sem ensaios desnecess\xE1rios",peso:7.5,obtido:p.length?7.5*(1-q/Math.max(1,j.length)):0,comentario:`${q} pedido(s)`},{id:"dias",nome:"Tempo da investiga\xE7\xE3o",peso:7.5,obtido:h>0?7.5*Math.min(1,A/h):0,comentario:`${h} dia(s); m\xEDnimo ${A}`}];return{total:y.reduce((n,u)=>n+u.obtido,0),criterios:y,faltaram:x.filter(n=>!E.includes(n))}}var Y="#8f9caa",_="#2e3a47",G=a=>{let o=Math.sin(a*127.1+311.7)*43758.5453;return o-Math.floor(o)-.5},I=(a,o,e)=>Math.exp(-.5*((a-o)/e)**2),K={drx:{x0:5,x1:32,rot:"2\u03B8 (\xB0)",yRot:"intensidade (u.a.)",ticks:[5,10,15,20,25,30],y:(a,o,e,s)=>e*1.15+.03+.012*G(s+e*977)+a.reduce((l,[p,t])=>l+t/100*I(o,p,.11),0)},dsc:{x0:25,x1:250,rot:"temperatura (\xB0C)",yRot:"fluxo de calor (endo \u2193)",ticks:[50,100,150,200,250],y:(a,o)=>-6e-4*o-a.reduce((e,[s,l,p])=>e+l/100/p*I(o,s,p),0)},tga:{x0:25,x1:300,rot:"temperatura (\xB0C)",yRot:"massa (%)",ticks:[50,100,150,200,250,300],yTicks:!0,y:(a,o)=>100-a.reduce((e,[s,l,p])=>e+l/(1+Math.exp(-(o-s)/(p/4))),0)},psd:{x0:-1,x1:3,log:!0,rot:"tamanho (\xB5m)",yRot:"volume",ticks:[-1,0,1,2,3],y:(a,o)=>a.reduce((e,[s,l,p])=>e+l*I(o,Math.log10(s),Math.log10(p))/Math.log10(p),0)}};function W(a,o,e){let s=K[o.tipo],l=window.devicePixelRatio||1,p=a.clientWidth,t=a.clientHeight;a.width=p*l,a.height=t*l;let i=a.getContext("2d");i.setTransform(l,0,0,l,0,0),i.clearRect(0,0,p,t);let j=(d,T=400)=>{i.font=`${T} ${d}px "Segoe UI",system-ui,sans-serif`},b=s.yTicks?44:22,q=20,h=30,A=40,R=p-b-q,v=t-h-A,x=400,M=Array.from({length:x+1},(d,T)=>s.x0+(s.x1-s.x0)*T/x),E=e.map((d,T)=>M.map((P,L)=>s.y(o.dados[d.id],P,T,L))),k=E.flat(),g=Math.min(...k),S=Math.max(...k),y=(S-g)*.06,n=d=>b+(d-s.x0)/(s.x1-s.x0)*R,u=d=>h+v-(d-g+y)/(S-g+2*y)*v;i.strokeStyle=_,i.lineWidth=1,j(12),i.fillStyle=Y,i.textAlign="center";for(let d of s.ticks)i.beginPath(),i.moveTo(n(d),h),i.lineTo(n(d),h+v),i.stroke(),i.fillText(s.log?String(10**d).replace(".",","):d,n(d),h+v+16);if(i.fillText(s.rot,b+R/2,t-6),s.yTicks){i.textAlign="right";for(let d of[100,80,60,40])d>=g-y&&d<=S+y&&i.fillText(d,b-6,u(d)+4)}i.save(),i.translate(12,h+v/2),i.rotate(-Math.PI/2),i.textAlign="center",i.fillText(s.yRot,0,s.yTicks?-2:0),i.restore(),E.forEach((d,T)=>{i.strokeStyle=e[T].cor,i.lineWidth=2,i.beginPath(),d.forEach((P,L)=>L?i.lineTo(n(M[L]),u(P)):i.moveTo(n(M[L]),u(P))),i.stroke()});let w=b;j(13,600),i.textAlign="left";for(let d of e)i.fillStyle=d.cor,i.fillRect(w,12,16,3),i.fillText(d.nome,w+22,18),w+=30+i.measureText(d.nome).width}var $=JSON.parse(document.getElementById("conteudo").textContent),r,Z={discrimina:"Discrimina",apoia:"Apoia, sem decidir",desnecessario:"Desnecess\xE1rio"},f=a=>document.querySelector(a),Q=a=>a.split(`
+(()=>{var H=a=>a.ensaios.filter(o=>o.papel==="discrimina").reduce((o,e)=>o+e.dias,0),O=(a,o)=>[...a.email.achados,...a.ensaios.filter(e=>o.includes(e.id)).flatMap(e=>e.achados)];function N(a,{ensaios:o=[],causa:e=null,acao:s=null,citados:l=[]}){let p=a.ensaios.filter(n=>o.includes(n.id)),i=n=>a.ensaios.filter(u=>u.papel===n),t=i("discrimina"),j=i("desnecessario"),b=p.filter(n=>n.papel==="discrimina").length,q=p.filter(n=>n.papel==="desnecessario").length,h=p.reduce((n,u)=>n+u.dias,0),A=H(a),R=new Set(O(a,o).map(n=>n.id)),v=l.filter(n=>R.has(n)),{grupos:x,contra:M}=a.argumento,E=x.filter(n=>n.achados.some(u=>v.includes(u))),k=v.filter(n=>M.includes(n)).length,g=e===a.causa,S=a.acoes.find(n=>n.id===s),y=[{id:"causa",nome:"Causa correta",peso:35,obtido:g?35:0},{id:"argumento",nome:"Evid\xEAncias citadas",peso:25,obtido:g?Math.max(0,25*E.length/x.length-5*k):0,comentario:g?`${E.length} de ${x.length} pontos sustentados${k?`; ${k} achado(s) que n\xE3o sustentam a causa`:""}`:"sem causa correta, o argumento n\xE3o se sustenta"},{id:"acao",nome:"A\xE7\xE3o recomendada",peso:15,obtido:15*(S?S.pontos:0)},{id:"cobertura",nome:"Ensaios que discriminam",peso:10,obtido:t.length?10*b/t.length:10,comentario:`${b} de ${t.length}`},{id:"desnecessarios",nome:"Sem ensaios desnecess\xE1rios",peso:7.5,obtido:p.length?7.5*(1-q/Math.max(1,j.length)):0,comentario:`${q} pedido(s)`},{id:"dias",nome:"Tempo da investiga\xE7\xE3o",peso:7.5,obtido:h>0?7.5*Math.min(1,A/h):0,comentario:`${h} dia(s); m\xEDnimo ${A}`}];return{total:y.reduce((n,u)=>n+u.obtido,0),criterios:y,faltaram:x.filter(n=>!E.includes(n))}}var Y="#8f9caa",_="#2e3a47",G=a=>{let o=Math.sin(a*127.1+311.7)*43758.5453;return o-Math.floor(o)-.5},I=(a,o,e)=>Math.exp(-.5*((a-o)/e)**2),K={drx:{x0:5,x1:32,rot:"2\u03B8 (\xB0)",yRot:"intensidade (u.a.)",ticks:[5,10,15,20,25,30],y:(a,o,e,s)=>e*1.15+.03+.012*G(s+e*977)+a.reduce((l,[p,i,t=.11])=>l+i/100*I(o,p,t),0)},dsc:{x0:25,x1:250,rot:"temperatura (\xB0C)",yRot:"fluxo de calor (endo \u2193)",ticks:[50,100,150,200,250],y:(a,o)=>-6e-4*o-a.reduce((e,[s,l,p])=>e+l/100/p*I(o,s,p),0)},tga:{x0:25,x1:300,rot:"temperatura (\xB0C)",yRot:"massa (%)",ticks:[50,100,150,200,250,300],yTicks:!0,y:(a,o)=>100-a.reduce((e,[s,l,p])=>e+l/(1+Math.exp(-(o-s)/(p/4))),0)},psd:{x0:-1,x1:3,log:!0,rot:"tamanho (\xB5m)",yRot:"volume",ticks:[-1,0,1,2,3],y:(a,o)=>a.reduce((e,[s,l,p])=>e+l*I(o,Math.log10(s),Math.log10(p))/Math.log10(p),0)}};function W(a,o,e){let s=K[o.tipo],l=window.devicePixelRatio||1,p=a.clientWidth,i=a.clientHeight;a.width=p*l,a.height=i*l;let t=a.getContext("2d");t.setTransform(l,0,0,l,0,0),t.clearRect(0,0,p,i);let j=(d,T=400)=>{t.font=`${T} ${d}px "Segoe UI",system-ui,sans-serif`},b=s.yTicks?44:22,q=20,h=30,A=40,R=p-b-q,v=i-h-A,x=400,M=Array.from({length:x+1},(d,T)=>s.x0+(s.x1-s.x0)*T/x),E=e.map((d,T)=>M.map((P,L)=>s.y(o.dados[d.id],P,T,L))),k=E.flat(),g=Math.min(...k),S=Math.max(...k),y=(S-g)*.06,n=d=>b+(d-s.x0)/(s.x1-s.x0)*R,u=d=>h+v-(d-g+y)/(S-g+2*y)*v;t.strokeStyle=_,t.lineWidth=1,j(12),t.fillStyle=Y,t.textAlign="center";for(let d of s.ticks)t.beginPath(),t.moveTo(n(d),h),t.lineTo(n(d),h+v),t.stroke(),t.fillText(s.log?String(10**d).replace(".",","):d,n(d),h+v+16);if(t.fillText(s.rot,b+R/2,i-6),s.yTicks){t.textAlign="right";for(let d of[100,80,60,40])d>=g-y&&d<=S+y&&t.fillText(d,b-6,u(d)+4)}t.save(),t.translate(12,h+v/2),t.rotate(-Math.PI/2),t.textAlign="center",t.fillText(s.yRot,0,s.yTicks?-2:0),t.restore(),E.forEach((d,T)=>{t.strokeStyle=e[T].cor,t.lineWidth=2,t.beginPath(),d.forEach((P,L)=>L?t.lineTo(n(M[L]),u(P)):t.moveTo(n(M[L]),u(P))),t.stroke()});let w=b;j(13,600),t.textAlign="left";for(let d of e)t.fillStyle=d.cor,t.fillRect(w,12,16,3),t.fillText(d.nome,w+22,18),w+=30+t.measureText(d.nome).width}var $=JSON.parse(document.getElementById("conteudo").textContent),r,Z={discrimina:"Discrimina",apoia:"Apoia, sem decidir",desnecessario:"Desnecess\xE1rio"},f=a=>document.querySelector(a),Q=a=>a.split(`
 `).join("<br>"),X=({cab:a,linhas:o})=>`<div class="caso-tab"><table><thead><tr>${a.map(e=>`<th>${e}</th>`).join("")}</tr></thead><tbody>${o.map(e=>`<tr>${e.map((s,l)=>l?`<td>${s}</td>`:`<th scope="row">${s}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;document.body.innerHTML=`
 <header class="topo">
   <div class="marca"><a class="serie" href="index.html" title="Ver todos os equipamentos">${$.meta.serie}</a><h1>${$.meta.titulo}<small> \xB7 ${$.meta.subtitulo}</small></h1></div>
@@ -1552,21 +2796,21 @@ main.casos { overflow-y: auto; }
     <h2>Seu retorno a ${C()}</h2>
     <div id="previa">${V()}</div>
     <div class="caso-barra"><button class="btn" id="voltar">Voltar \xE0 investiga\xE7\xE3o</button><button class="btn primario" id="enviar" disabled>Enviar retorno</button></div>
-  </div>`;let o=()=>{f("#enviar").disabled=!(c.causa&&c.acao),f("#previa").innerHTML=V()};m.querySelectorAll("input").forEach(e=>e.addEventListener("change",()=>{e.name==="citados"?c.citados=[...m.querySelectorAll("input[name=citados]:checked")].map(s=>s.value):c[e.name]=e.value,o()})),o(),f("#voltar").addEventListener("click",F),f("#enviar").addEventListener("click",ia),m.scrollTop=0}function ia(){let a=N(r,{ensaios:c.pedidos,causa:c.causa,acao:c.acao,citados:c.citados}),o=t=>t.toLocaleString("pt-BR",{maximumFractionDigits:1}),e=c.causa===r.causa,s=r.acoes.find(t=>t.id===c.acao),l=r.ensaios.filter(t=>t.papel==="discrimina"&&!c.pedidos.includes(t.id)),p=t=>`<li><b>${t.nome}</b> <span class="caso-papel ${t.papel}">${Z[t.papel]}</span><br>${t.interpretacao}</li>`;m.innerHTML=`<div class="caso-col">
+  </div>`;let o=()=>{f("#enviar").disabled=!(c.causa&&c.acao),f("#previa").innerHTML=V()};m.querySelectorAll("input").forEach(e=>e.addEventListener("change",()=>{e.name==="citados"?c.citados=[...m.querySelectorAll("input[name=citados]:checked")].map(s=>s.value):c[e.name]=e.value,o()})),o(),f("#voltar").addEventListener("click",F),f("#enviar").addEventListener("click",ia),m.scrollTop=0}function ia(){let a=N(r,{ensaios:c.pedidos,causa:c.causa,acao:c.acao,citados:c.citados}),o=i=>i.toLocaleString("pt-BR",{maximumFractionDigits:1}),e=c.causa===r.causa,s=r.acoes.find(i=>i.id===c.acao),l=r.ensaios.filter(i=>i.papel==="discrimina"&&!c.pedidos.includes(i.id)),p=i=>`<li><b>${i.nome}</b> <span class="caso-papel ${i.papel}">${Z[i.papel]}</span><br>${i.interpretacao}</li>`;m.innerHTML=`<div class="caso-col">
     <div class="caso-nota"><span>${o(a.total)}</span>/100</div>
-    <table class="caso-crit"><tbody>${a.criterios.map(t=>`<tr><th scope="row">${t.nome}${t.comentario?`<small>${t.comentario}</small>`:""}</th><td>${o(t.obtido)} / ${o(t.peso)}</td></tr>`).join("")}</tbody></table>
+    <table class="caso-crit"><tbody>${a.criterios.map(i=>`<tr><th scope="row">${i.nome}${i.comentario?`<small>${i.comentario}</small>`:""}</th><td>${o(i.obtido)} / ${o(i.peso)}</td></tr>`).join("")}</tbody></table>
     <h2>Causa</h2>
-    <p class="${e?"caso-ok":"caso-erro"}">${e?"Correta":"N\xE3o era essa"}: ${r.hipoteses.find(t=>t.id===r.causa).texto}.</p>
-    ${e&&a.faltaram.length?`<p>Faltou evid\xEAncia para ${a.faltaram.map(t=>t.nome).join(" e para ")}.</p>`:""}
+    <p class="${e?"caso-ok":"caso-erro"}">${e?"Correta":"N\xE3o era essa"}: ${r.hipoteses.find(i=>i.id===r.causa).texto}.</p>
+    ${e&&a.faltaram.length?`<p>Faltou evid\xEAncia para ${a.faltaram.map(i=>i.nome).join(" e para ")}.</p>`:""}
     <h2>Seu retorno</h2>
     ${V()}
     <h2>Resposta de ${C()}</h2>
     <article class="caso-email"><p>${s.retorno}</p><p>${C()}</p></article>
     <h2>O que cada ensaio pedido mostrava</h2>
-    <ul class="caso-interp">${c.pedidos.map(t=>p(D(t))).join("")||"<li>Voc\xEA respondeu sem pedir ensaios.</li>"}</ul>
+    <ul class="caso-interp">${c.pedidos.map(i=>p(D(i))).join("")||"<li>Voc\xEA respondeu sem pedir ensaios.</li>"}</ul>
     ${l.length?`<h2>Ensaios que discriminavam e n\xE3o foram pedidos</h2><ul class="caso-interp">${l.map(p).join("")}</ul>`:""}
     <h2>Caminho m\xEDnimo</h2>
-    <p>${r.ensaios.filter(t=>t.papel==="discrimina").map(t=>t.nome).join(", ")}: ${H(r)} dias.</p>
+    <p>${r.ensaios.filter(i=>i.papel==="discrimina").map(i=>i.nome).join(", ")}: ${H(r)} dias.</p>
     <div class="caso-barra"><button class="btn" id="lista">Outro caso</button><button class="btn primario" id="denovo">Tentar de novo</button></div>
   </div>`,f("#denovo").addEventListener("click",z),f("#lista").addEventListener("click",B),m.scrollTop=0}var U=$.casos.find(a=>"#"+a.id===location.hash);U?J(U.id):B();})();
 
