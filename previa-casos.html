@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas Instrumental · Estudos de caso</title>
+<!--
+  CONTEÚDO EDITÁVEL: todos os textos ficam no bloco JSON abaixo (id="conteudo").
+  Edite com cuidado para manter o JSON válido (aspas duplas, vírgulas).
+-->
+<script type="application/json" id="conteudo">
+{
+  "meta": {
+    "serie": "Atlas Instrumental",
+    "titulo": "Estudos de caso",
+    "subtitulo": "Investigações da pré-formulação",
+    "aviso": "Casos fictícios, para treino: IFA, fabricantes, pessoas e números são inventados. Não use como referência de resultado.",
+    "versao": "v0.1 · conteúdo pendente de revisão técnica"
+  },
+  "casos": [
+    {
+      "id": "fabricantes",
+      "titulo": "Mesmo IFA, dois fabricantes",
+      "resumo": "O IFA X do fabricante B passa na especificação, mas a mistura com ele flui mal no piloto.",
+      "email": {
+        "de": "Carla Mendes · Desenvolvimento de Formulações",
+        "para": "Pré-Formulação",
+        "assunto": "IFA X do fabricante B: mistura com fluxo ruim no piloto",
+        "corpo": [
+          "Olá, pessoal.",
+          "Estamos qualificando o fabricante B como fonte alternativa do IFA X (hoje usamos o A). Os dois lotes foram aprovados pelo Controle de Qualidade na especificação atual (tabela abaixo).",
+          "No lote piloto de compressão direta com o IFA de B, a mistura escoou mal na tremonha e a variação de peso dos comprimidos ficou bem acima da obtida com A (CV de 3,8% contra 1,2%). A dissolução ficou dentro do especificado nos dois.",
+          "Mesma fórmula, mesmo processo e mesmo equipamento. Vocês conseguem investigar o que diferencia os dois e nos dizer o que fazer com o fabricante B?",
+          "Obrigada,\nCarla"
+        ],
+        "tabela": {
+          "cab": [
+            "Ensaio (especificação)",
+            "Fabricante A",
+            "Fabricante B"
+          ],
+          "linhas": [
+            [
+              "Teor (98,0–102,0%)",
+              "99,6%",
+              "99,8%"
+            ],
+            [
+              "Impurezas totais (≤ 0,5%)",
+              "0,12%",
+              "0,15%"
+            ],
+            [
+              "Identificação por IV",
+              "conforme",
+              "conforme"
+            ],
+            [
+              "Água por Karl Fischer (≤ 0,5%)",
+              "0,18%",
+              "0,21%"
+            ],
+            [
+              "Dissolução em 30 min (≥ 80%)",
+              "92%",
+              "95%"
+            ]
+          ]
+        }
+      },
+      "amostras": [
+        {
+          "id": "A",
+          "nome": "Fabricante A",
+          "cor": "#4aa8ff"
+        },
+        {
+          "id": "B",
+          "nome": "Fabricante B",
+          "cor": "#e9b44c"
+        }
+      ],
+      "hipoteses": [
+        {
+          "id": "h1",
+          "texto": "B é outro polimorfo do IFA X"
+        },
+        {
+          "id": "h2",
+          "texto": "B é um hidrato ou solvato"
+        },
+        {
+          "id": "h3",
+          "texto": "B tem hábito cristalino e tamanho de partícula diferentes"
+        },
+        {
+          "id": "h4",
+          "texto": "B aglomerou por umidade no transporte"
+        },
+        {
+          "id": "h5",
+          "texto": "B tem fração amorfa"
+        },
+        {
+          "id": "h6",
+          "texto": "B tem impureza ou contaminante que afeta o fluxo"
+        }
+      ],
+      "causa": "h3",
+      "ensaios": [
+        {
+          "id": "drx",
+          "nome": "Difração de raios X (DRX)",
+          "dias": 1,
+          "tipo": "drx",
+          "papel": "discrimina",
+          "modulo": {
+            "href": "d2-phaser.html",
+            "nome": "D2 PHASER"
+          },
+          "dados": {
+            "A": [
+              [
+                8.4,
+                35
+              ],
+              [
+                12.1,
+                20
+              ],
+              [
+                14.6,
+                100
+              ],
+              [
+                16.9,
+                45
+              ],
+              [
+                18.3,
+                30
+              ],
+              [
+                20.7,
+                60
+              ],
+              [
+                22.4,
+                25
+              ],
+              [
+                24.8,
+                40
+              ],
+              [
+                26.3,
+                18
+              ],
+              [
+                29.1,
+                22
+              ]
+            ],
+            "B": [
+              [
+                8.4,
+                90
+              ],
+              [
+                12.1,
+                12
+              ],
+              [
+                14.6,
+                40
+              ],
+              [
+                16.9,
+                100
+              ],
+              [
+                18.3,
+                20
+              ],
+              [
+                20.7,
+                38
+              ],
+              [
+                22.4,
+                15
+              ],
+              [
+                24.8,
+                25
+              ],
+              [
+                26.3,
+                30
+              ],
+              [
+                29.1,
+                12
+              ]
+            ]
+          },
+          "leitura": "Picos nas mesmas posições nas duas amostras, sem picos novos nem ausentes. As intensidades relativas diferem: em B, os picos em 8,4° e 16,9° ficam muito mais fortes e o de 14,6° mais fraco. Nenhum halo amorfo.",
+          "interpretacao": "Mesmas posições significam a mesma estrutura cristalina: descarta outro polimorfo e solvato com outra rede. Intensidades diferentes numa mesma família de planos (8,4° e 16,9° são a primeira e a segunda ordem) são típicas de orientação preferencial, comum em agulhas e placas. Sem halo: nada indica amorfo em quantidade detectável."
+        },
+        {
+          "id": "dsc",
+          "nome": "Calorimetria (DSC)",
+          "dias": 1,
+          "tipo": "dsc",
+          "papel": "discrimina",
+          "modulo": {
+            "href": "dsc-2500.html",
+            "nome": "DSC 2500"
+          },
+          "dados": {
+            "A": [
+              [
+                186.0,
+                128,
+                2.2
+              ]
+            ],
+            "B": [
+              [
+                185.6,
+                126,
+                2.8
+              ]
+            ]
+          },
+          "leitura": "Uma única endoterma de fusão: A em 186,0 °C (128 J/g), B em 185,6 °C (126 J/g). Nenhum evento antes da fusão: sem Tg, sem exoterma de cristalização, sem endoterma de dessolvatação.",
+          "interpretacao": "Fusão igual descarta outro polimorfo, que fundiria em outra temperatura ou mostraria transição. A ausência de eventos antes da fusão descarta solvato e fração amorfa relevante (haveria Tg e cristalização a frio). A diferença de 0,4 °C e o pico um pouco mais largo são esperados para partículas menores."
+        },
+        {
+          "id": "psd",
+          "nome": "Tamanho de partícula (difração laser)",
+          "dias": 1,
+          "tipo": "psd",
+          "papel": "discrimina",
+          "modulo": {
+            "href": "mastersizer-3000.html",
+            "nome": "Mastersizer 3000"
+          },
+          "dados": {
+            "A": [
+              [
+                95,
+                1.0,
+                1.7
+              ]
+            ],
+            "B": [
+              [
+                28,
+                0.8,
+                2.0
+              ],
+              [
+                5,
+                0.2,
+                1.7
+              ]
+            ]
+          },
+          "leitura": "A: Dv10 48 µm, Dv50 95 µm, Dv90 188 µm, distribuição estreita. B: Dv10 4,9 µm, Dv50 22 µm, Dv90 62 µm, mais larga e com um ombro de finos abaixo de 10 µm.",
+          "interpretacao": "B é bem mais fino e tem uma fração de finos importante. Partículas finas e alongadas escoam mal (mais contatos, mais coesão) e tendem a segregar, o que explica o fluxo ruim e a variação de peso; a dissolução um pouco maior de B combina com a área maior. B mais fino também descarta aglomeração, que deixaria B mais grosso. Lembre que a difração laser supõe esferas: para agulhas, o tamanho é um equivalente e não mede o comprimento."
+        },
+        {
+          "id": "micro",
+          "nome": "Microscopia óptica",
+          "dias": 1,
+          "tipo": "cartao",
+          "papel": "discrimina",
+          "dados": {
+            "cab": [
+              "",
+              "Fabricante A",
+              "Fabricante B"
+            ],
+            "linhas": [
+              [
+                "Hábito",
+                "prismas curtos",
+                "agulhas finas"
+              ],
+              [
+                "Comprimento típico",
+                "60–150 µm",
+                "20–80 µm"
+              ],
+              [
+                "Comprimento/largura",
+                "1,5 a 2",
+                "6 a 10"
+              ],
+              [
+                "Aglomerados",
+                "raros",
+                "raros"
+              ]
+            ]
+          },
+          "leitura": "A: cristais prismáticos curtos. B: agulhas finas e longas em relação à largura. Aglomerados raros nas duas.",
+          "interpretacao": "Confirma o hábito diferente e explica a orientação preferencial vista no DRX. Aglomerados raros descartam aglomeração por umidade."
+        },
+        {
+          "id": "bet",
+          "nome": "Área superficial (BET)",
+          "dias": 2,
+          "tipo": "cartao",
+          "papel": "apoia",
+          "dados": {
+            "cab": [
+              "",
+              "Fabricante A",
+              "Fabricante B"
+            ],
+            "linhas": [
+              [
+                "Área superficial (m²/g)",
+                "0,9",
+                "2,6"
+              ]
+            ]
+          },
+          "leitura": "B tem cerca de três vezes a área superficial de A.",
+          "interpretacao": "Coerente com partículas menores e alongadas, mas não separa as hipóteses sozinho: aglomeração e fração amorfa também mudam a área."
+        },
+        {
+          "id": "tga",
+          "nome": "Termogravimetria (TGA)",
+          "dias": 1,
+          "tipo": "tga",
+          "papel": "apoia",
+          "modulo": {
+            "href": "tga-dsc-3.html",
+            "nome": "TGA/DSC 3+"
+          },
+          "dados": {
+            "A": [
+              [
+                100,
+                0.15,
+                15
+              ],
+              [
+                265,
+                62,
+                18
+              ]
+            ],
+            "B": [
+              [
+                100,
+                0.2,
+                15
+              ],
+              [
+                263,
+                61,
+                18
+              ]
+            ]
+          },
+          "leitura": "Perda abaixo de 0,3% até 150 °C nas duas. Decomposição acima de 230 °C, igual nas duas.",
+          "interpretacao": "Descarta solvato orgânico, que o Karl Fischer não veria. Mas o DSC já descartava qualquer solvato (sem endoterma de dessolvatação), e a água veio no e-mail: aqui a TGA confirma, sem informação nova."
+        },
+        {
+          "id": "hplc",
+          "nome": "Pedir ao CQ reanálise de teor e impurezas",
+          "dias": 3,
+          "tipo": "cartao",
+          "papel": "desnecessario",
+          "dados": {
+            "cab": [
+              "",
+              "Fabricante A",
+              "Fabricante B"
+            ],
+            "linhas": [
+              [
+                "Teor",
+                "99,5%",
+                "99,7%"
+              ],
+              [
+                "Impurezas totais",
+                "0,12%",
+                "0,14%"
+              ]
+            ]
+          },
+          "leitura": "Resultados iguais aos do e-mail, dentro da especificação.",
+          "interpretacao": "Teor e impurezas já vieram no e-mail e não explicam um problema de fluxo. Três dias de espera sem informação nova."
+        }
+      ],
+      "respostas": [
+        {
+          "id": "r1",
+          "pontos": 1,
+          "texto": "Os dois fabricantes fornecem a mesma forma cristalina (DRX e DSC iguais). A diferença é física: B cristaliza em agulhas finas, menores e com mais finos, o que explica o fluxo ruim e a variação de peso. Sugerimos incluir distribuição de tamanho (e hábito, se possível) na especificação do fabricante B, ou avaliar granulação para a mistura com B.",
+          "comentario": "Causa e evidência certas, com uma ação proporcional: especificar o atributo que a especificação não controlava, ou adaptar o processo."
+        },
+        {
+          "id": "r2",
+          "pontos": 0,
+          "texto": "B fornece outro polimorfo do IFA X: o DRX mostra intensidades diferentes. Recomendamos reprovar o fabricante B.",
+          "comentario": "Intensidades diferentes com picos nas mesmas posições são orientação preferencial, não forma nova; o DSC confirma a mesma forma. Reprovar B perderia uma fonte pelo motivo errado."
+        },
+        {
+          "id": "r3",
+          "pontos": 0,
+          "texto": "Os dois lotes atendem à especificação; a diferença no piloto deve ser variação de processo. Sugerimos repetir o lote piloto.",
+          "comentario": "A especificação atual não controla tamanho nem hábito; por isso os dois passam. Repetir o lote sem mudar nada deve repetir o problema."
+        },
+        {
+          "id": "r4",
+          "pontos": 0.25,
+          "texto": "Não identificamos a causa. Solicitamos novos lotes dos dois fabricantes para repetir todas as análises.",
+          "comentario": "Novos lotes ajudam a confirmar a reprodutibilidade, mas os dados já explicam a diferença: o retorno atrasa a decisão sem acrescentar."
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --bancada: #141a21;
+  --painel: #1b232c;
+  --painel-2: #222c37;
+  --linha: #2e3a47;
+  --texto: #dde4eb;
+  --suave: #8f9caa;
+  --vermelho: #ff4a36;   /* laser 632,8 nm */
+  --azul: #3aa0ff;       /* LED 470 nm */
+  --ambar: #e9b44c;
+  --verde: #52c48d;
+  --din: "Bahnschrift", "DIN Alternate", "Arial Narrow", "Segoe UI", sans-serif;
+  --corpo: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  background: var(--bancada); color: var(--texto);
+  font: 15px/1.55 var(--corpo);
+  display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); overflow: hidden;
+}
+button, select, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+
+/* ---------- topo ---------- */
+.topo {
+  display: flex; align-items: center; gap: 24px;
+  padding: 10px 20px; border-bottom: 1px solid var(--linha);
+}
+.marca { display: flex; flex-direction: column; line-height: 1.15; }
+.marca h1 { font: 600 21px/1.1 var(--din); margin: 0; letter-spacing: .01em; white-space: nowrap; }
+.marca .serie { text-decoration: none; color: var(--suave); font: 500 12.5px var(--din); letter-spacing: .04em; white-space: nowrap; }
+.marca h1 small { font: 400 15px var(--din); color: var(--suave); }
+.espectro { width: 40px; height: 22px; flex: none; }
+.modulos { display: flex; gap: 4px; margin-left: 16px; }
+.modulos button {
+  white-space: nowrap;
+  background: none; border: 0; padding: 8px 14px; border-radius: 6px; cursor: pointer;
+  color: var(--suave); font: 500 16px var(--din);
+}
+.modulos button[aria-current="true"] { color: var(--texto); background: var(--painel-2); }
+.modulos button:hover { color: var(--texto); }
+.modulos button[disabled] { opacity: .4; cursor: not-allowed; }
+/* seletor de módulo: rótulo visível e cara de controle (não de aba), para não passar despercebido */
+.seletor-unidade { margin-left: auto; display: flex; align-items: center; gap: 10px; position: relative; }
+.rot-unidade { font: 500 13px var(--din); color: var(--suave); letter-spacing: .03em; }
+.unidade {
+  display: flex; border: 1px solid #3e4c5b; border-radius: 9px; padding: 3px; background: var(--painel);
+}
+.unidade button {
+  white-space: nowrap; display: inline-flex; align-items: center; gap: 7px;
+  background: none; border: 0; padding: 7px 14px; border-radius: 6px; cursor: pointer;
+  color: var(--suave); font: 500 15px var(--din);
+}
+.unidade button:hover { color: var(--texto); background: var(--painel-2); }
+.unidade button[aria-pressed="true"] { background: var(--azul); color: #0d1620; }
+.unidade button[aria-pressed="true"] .u-extra { color: #0d1620; opacity: .75; }
+.u-ico { width: 15px; height: 15px; flex: none; }
+.unidade.chamando { animation: chamar 1.6s ease-in-out 4; }
+@keyframes chamar { 0%, 100% { box-shadow: 0 0 0 0 rgba(58,160,255,0); } 50% { box-shadow: 0 0 0 5px rgba(58,160,255,.35); } }
+@media (prefers-reduced-motion: reduce) { .unidade.chamando { animation: none; box-shadow: 0 0 0 3px rgba(58,160,255,.35); } }
+.dica-unidade {
+  position: absolute; top: calc(100% + 10px); right: 0; z-index: 40; width: 300px;
+  background: var(--painel-2); border: 1px solid var(--azul); border-radius: 10px; padding: 12px 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.45); font-size: 14.5px;
+}
+.dica-unidade::before { content: ""; position: absolute; top: -7px; right: 40px; width: 12px; height: 12px; background: var(--painel-2); border-left: 1px solid var(--azul); border-top: 1px solid var(--azul); transform: rotate(45deg); }
+.dica-unidade p { margin: 0 0 10px; }
+.dica-unidade[hidden] { display: none; }
+
+main { min-height: 0; position: relative; }
+.modulo { position: absolute; inset: 0; display: none; }
+.modulo.ativo { display: grid; }
+.rodape {
+  padding: 6px 20px; font-size: 13px; color: var(--suave); border-top: 1px solid var(--linha);
+  display: flex; justify-content: space-between; gap: 16px;
+}
+
+.link-aviso {
+  background: none; border: 0; padding: 0; font: inherit; color: var(--texto);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+.link-aviso:hover { color: var(--azul); }
+dialog.aviso {
+  background: var(--painel); color: var(--texto); border: 1px solid var(--linha); border-radius: 12px;
+  padding: 22px 26px; max-width: 560px; width: calc(100% - 32px); max-height: calc(100% - 32px);
+}
+dialog.aviso::backdrop { background: rgb(0 0 0 / .55); }
+dialog.aviso h2 { margin: 0 0 12px; font: 600 20px var(--din); }
+dialog.aviso p { margin: 0 0 10px; }
+dialog.aviso .aviso-versao { color: var(--suave); font-size: 14px; margin-top: 14px; }
+dialog.aviso form { display: flex; justify-content: flex-end; margin-top: 8px; }
+
+/* ---------- M1: equipamento ---------- */
+#m-equip { grid-template-columns: 1fr 380px; }
+.palco { position: relative; min-width: 0; min-height: 0; }
+.palco canvas { display: block; width: 100%; height: 100%; }
+.dica {
+  position: absolute; pointer-events: none; background: var(--painel-2); border: 1px solid var(--linha);
+  padding: 3px 8px; border-radius: 4px; font-size: 13px; display: none; white-space: nowrap;
+}
+.controles-3d {
+  position: absolute; left: 16px; bottom: 16px; display: flex; gap: 16px; align-items: center;
+  background: color-mix(in srgb, var(--painel) 88%, transparent); border: 1px solid var(--linha);
+  padding: 10px 14px; border-radius: 10px;
+}
+.controles-3d label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--suave); }
+.controles-3d { z-index: 3; }
+.controles-3d select { background: var(--painel-2); border: 1px solid var(--linha); border-radius: 6px; padding: 5px 8px; color: var(--texto); }
+.vistas { display: flex; gap: 2px; background: var(--bancada); border: 1px solid var(--linha); border-radius: 8px; padding: 2px; }
+.vistas button { background: none; border: 0; padding: 5px 11px; border-radius: 6px; cursor: pointer; color: var(--suave); font: 500 14.5px var(--din); white-space: nowrap; }
+.vistas button:hover { color: var(--texto); }
+.vistas button[aria-pressed="true"] { background: var(--painel-2); color: var(--texto); box-shadow: inset 0 -2px 0 var(--azul); }
+.rotulos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
+.mk {
+  display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%;
+  font: 600 12.5px/1 var(--din); background: var(--painel); color: var(--texto); border: 1.5px solid var(--suave);
+}
+.mk.luz { border-color: var(--vermelho); color: #ffb4a9; }
+.mk.amostra { border-color: var(--ambar); color: var(--ambar); }
+.rotulos .mk { position: absolute; left: 0; top: 0; padding: 0; pointer-events: auto; cursor: pointer; box-shadow: 0 1px 6px rgba(0,0,0,.55); }
+.rotulos .mk.ativo, .leg-3d button.ativo .mk { background: var(--azul); border-color: var(--azul); color: #fff; }
+.leg-tit { font: 600 15px var(--din); margin: 20px 0 2px; }
+.leg-3d { list-style: none; margin: 6px 0 0; padding: 0; }
+.leg-3d button {
+  display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: none; border: 0;
+  padding: 8px 6px; border-radius: 6px; cursor: pointer; font-size: 14px; line-height: 1.45; color: var(--suave);
+}
+.leg-3d button:hover, .leg-3d button.ativo { background: var(--painel-2); }
+.leg-3d strong { display: block; font: 600 14.5px var(--din); color: var(--texto); margin-bottom: 1px; }
+.voltar-leg { padding: 6px 12px; font-size: 14px; margin-bottom: 12px; }
+.config-3d {
+  position: absolute; z-index: 3; left: 16px; top: 16px; display: flex; gap: 14px; flex-wrap: wrap;
+  background: color-mix(in srgb, var(--painel) 88%, transparent); border: 1px solid var(--linha);
+  padding: 8px 12px; border-radius: 10px;
+}
+.config-3d label { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--suave); }
+.config-3d select, .campo select {
+  background: var(--painel-2); border: 1px solid var(--linha); border-radius: 6px; padding: 5px 8px; color: var(--texto);
+}
+.campo.check label { justify-content: flex-start; gap: 8px; align-items: center; }
+.campo.check input { accent-color: var(--vermelho); width: 16px; height: 16px; }
+.config-3d .btn { padding: 5px 10px; font-size: 14px; }
+.config-3d.so-botao { background: none; border: 0; padding: 0; }
+.nome-curto { display: none; }
+.proc-barra { height: 4px; background: var(--painel-2); border-radius: 2px; margin: 4px 0 14px; overflow: hidden; }
+.proc-barra i { display: block; height: 100%; background: var(--azul); transition: width .3s; }
+.proc-alerta { border-left: 3px solid var(--ambar); background: var(--painel-2); padding: 8px 10px; border-radius: 6px; font-size: 14px; }
+.proc-nav { display: flex; gap: 8px; margin-top: 14px; }
+.proc-nav .btn { flex: 1; }
+table.manut td { font: 400 13.5px var(--corpo); text-align: left; padding: 6px 4px; vertical-align: top; }
+table.manut td:last-child { color: var(--suave); }
+.sem-webgl { pointer-events: none; position: absolute; inset: 0; display: grid; place-items: center; padding: 40px; text-align: center; color: var(--suave); }
+
+.lateral { border-left: 1px solid var(--linha); background: var(--painel); overflow: auto; padding: 20px; }
+.lateral h2 { font: 600 22px/1.2 var(--din); margin: 4px 0 4px; }
+.grupo-peca { color: var(--suave); font-size: 14px; }
+.ficha dt { font: 600 14px var(--din); color: var(--suave); margin-top: 16px; }
+.ficha dd { margin: 4px 0 0; }
+.todas-pecas { margin-top: 24px; border: 0; border-top: 1px solid var(--linha); border-radius: 0; padding: 12px 0 0; }
+.todas-pecas > summary { font: 600 15px var(--din); color: var(--suave); padding: 4px 0; }
+.todas-pecas[open] > summary { color: var(--texto); }
+.lista-pecas { margin-top: 4px; }
+.lista-pecas h3 { font: 600 14px var(--din); color: var(--suave); margin: 14px 0 6px; }
+.lista-pecas button {
+  display: block; width: 100%; text-align: left; background: none; border: 0; padding: 5px 8px;
+  border-radius: 5px; cursor: pointer; color: var(--texto);
+}
+.lista-pecas button:hover { background: var(--painel-2); }
+.lista-pecas button[aria-current="true"] { background: var(--painel-2); box-shadow: inset 2px 0 0 var(--azul); }
+.vazio { color: var(--suave); }
+
+details { margin-top: 16px; border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; }
+details summary { cursor: pointer; font: 600 15px var(--din); color: var(--azul); }
+details p { margin: 8px 0 0; }
+
+/* ---------- M2: jornada ---------- */
+#m-jornada { grid-template-columns: 1fr 460px; grid-template-rows: 1fr auto; }
+#m-jornada .palco { grid-row: 1; background: #10151b; }
+#m-jornada .lateral { grid-row: 1 / span 2; grid-column: 2; display: flex; flex-direction: column; }
+#m-jornada .navegacao { position: sticky; bottom: -20px; background: var(--painel); padding-bottom: 16px; }
+.passo-num { color: var(--suave); font: 500 14px var(--din); }
+.passo-titulo { font: 600 26px/1.2 var(--din); margin: 4px 0 12px; }
+.navegacao { display: flex; gap: 8px; margin-top: auto; padding-top: 20px; }
+.btn {
+  background: var(--painel-2); border: 1px solid var(--linha); padding: 9px 16px; border-radius: 7px;
+  cursor: pointer; font: 500 15px var(--din);
+}
+.btn:hover { border-color: var(--suave); }
+.btn.primario { background: var(--texto); color: var(--bancada); border-color: var(--texto); }
+.btn[disabled] { opacity: .35; cursor: default; }
+.trilha {
+  grid-row: 2; grid-column: 1; display: flex; gap: 6px; padding: 12px 16px;
+  border-top: 1px solid var(--linha); overflow-x: auto;
+}
+.trilha button {
+  flex: 0 0 44px; min-height: 44px; background: none; border: 0; border-top: 3px solid var(--linha);
+  padding: 8px 4px 2px; text-align: left; cursor: pointer; color: var(--suave); font-size: 14px; line-height: 1.3;
+}
+.trilha button b { display: block; font: 600 15px var(--din); }
+.trilha button span { display: none; }
+.trilha button[aria-current="true"] { flex: 1 0 180px; }
+.trilha button[aria-current="true"] span { display: block; }
+.trilha button.feito { border-top-color: color-mix(in srgb, var(--vermelho) 45%, var(--linha)); }
+.trilha button[aria-current="true"] { border-top-color: var(--vermelho); color: var(--texto); }
+
+#m-jornada .palco { position: relative; }
+.controle-anim {
+  position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; gap: 12px; align-items: center;
+  background: var(--painel); border: 1px solid var(--linha); border-radius: 10px; padding: 8px 14px; font-size: 14px;
+}
+.controle-anim[hidden] { display: none; }
+.jo-bt-rot { white-space: nowrap; color: var(--suave); }
+.jo-botoes { display: flex; flex-wrap: wrap; gap: 6px; }
+.jo-botoes button { background: var(--painel); border: 1px solid var(--linha); border-radius: 6px; padding: 7px 12px; color: var(--suave); font: 500 15px var(--corpo); cursor: pointer; }
+.jo-botoes button:hover { color: var(--texto); border-color: var(--suave); }
+.jo-botoes button[aria-pressed="true"] { color: var(--texto); border-color: var(--vermelho); background: rgba(255,74,54,0.12); }
+.controle-anim label { white-space: nowrap; }
+.controle-anim input { width: 260px; accent-color: var(--vermelho); }
+.controle-anim output { font: 600 16px var(--din); min-width: 150px; font-variant-numeric: tabular-nums; }
+h3.sub { font: 600 15px var(--din); color: var(--suave); margin: 18px 0 6px; }
+.extras { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+.extra { background: none; border: 1px solid var(--linha); border-radius: 16px; padding: 6px 12px; cursor: pointer; color: var(--suave); font: 500 14px var(--din); min-height: 36px; }
+.extra:hover { color: var(--texto); }
+.extra[aria-expanded="true"] { background: var(--painel-2); color: var(--texto); border-color: var(--suave); }
+.painel-extra { margin-top: 10px; background: var(--painel-2); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.painel-extra p { margin: 0; }
+.painel-sw { border-left: 3px solid var(--azul); }
+.painel-erros { border-left: 3px solid var(--ambar); }
+.btn.testar { margin-top: 18px; width: 100%; }
+ul.pontos { margin: 0; padding-left: 18px; }
+ul.pontos li { margin: 4px 0; }
+ul.erros li::marker { color: var(--ambar); }
+.caixa-software { margin-top: 16px; background: var(--painel-2); border-radius: 8px; padding: 10px 12px; border-left: 3px solid var(--azul); }
+.caixa-software b { font: 600 14px var(--din); color: var(--azul); }
+.caixa-software p { margin: 4px 0 0; font-size: 14px; }
+.quiz { margin-top: 18px; border: 1px solid var(--linha); border-radius: 8px; padding: 12px; }
+.quiz p { margin: 0 0 8px; }
+.opcoes { display: grid; gap: 6px; }
+.opcao { text-align: left; background: var(--painel-2); border: 1px solid var(--linha); border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+.opcao:hover:not([disabled]) { border-color: var(--suave); }
+.opcao.certa { border-color: var(--verde); }
+.opcao.errada { border-color: var(--vermelho); }
+.opcao[disabled] { cursor: default; }
+.feedback { font-size: 14px; }
+
+/* ---------- M3: laboratório ---------- */
+#m-lab { grid-template-columns: 330px 1fr 340px; }
+.ajustes { background: var(--painel); border-right: 1px solid var(--linha); overflow: auto; padding: 18px; }
+.ajustes h2, .leitura h2 { font: 600 18px var(--din); margin: 0 0 10px; }
+.campo { margin: 14px 0; }
+.campo label { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
+.campo label output { font: 600 15px var(--din); font-variant-numeric: tabular-nums; }
+.campo input[type=range] { width: 100%; accent-color: var(--vermelho); }
+.campo select {
+  width: 100%; margin-top: 4px; background: var(--painel-2); border: 1px solid var(--linha);
+  border-radius: 6px; padding: 7px 8px;
+}
+.campo small { color: var(--suave); font-size: 14px; display: block; margin-top: 2px; }
+.campo small.fora-faixa { color: var(--ambar); }
+.campo small[hidden] { display: none; }
+.secao-ajuste { border-top: 1px solid var(--linha); margin-top: 18px; padding-top: 4px; }
+.secao-ajuste > b { display: block; font: 600 14px var(--din); color: var(--suave); margin-top: 12px; }
+
+.area-grafico { display: grid; grid-template-rows: minmax(150px, 40%) minmax(0, 1fr) auto; min-width: 0; min-height: 0; padding: 14px 18px 10px; gap: 8px; }
+.vista-amostra { position: relative; background: #10151b; border: 1px solid var(--linha); border-radius: 10px; min-height: 0; }
+.vista-amostra canvas { position: absolute; inset: 0; }
+.area-grafico .intro { color: var(--suave); font-size: 14px; max-width: 75ch; margin: 0; }
+.grafico { position: relative; min-height: 0; }
+.grafico canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.legenda { display: flex; gap: 20px; font-size: 14px; color: var(--suave); flex-wrap: wrap; }
+.legenda .comparar { display: flex; gap: 6px; align-items: center; color: var(--texto); cursor: pointer; }
+.legenda .comparar input { accent-color: var(--azul); }
+table.modelos { margin-top: 16px; }
+table.modelos td { font-size: 15px; }
+.legenda i { display: inline-block; width: 22px; height: 0; vertical-align: middle; margin-right: 6px; }
+
+.leitura { background: var(--painel); border-left: 1px solid var(--linha); overflow: auto; padding: 18px; }
+table.dv { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+table.dv th { font: 500 13px var(--din); color: var(--suave); text-align: right; padding: 4px 0; }
+table.dv th:first-child, table.dv td:first-child { text-align: left; }
+table.dv td { font: 600 18px var(--din); text-align: right; padding: 5px 0; border-top: 1px solid var(--linha); }
+table.dv td.desvio { font-size: 15px; }
+.ruim { color: var(--vermelho); } .medio { color: var(--ambar); } .bom { color: var(--verde); }
+.medidor { margin-top: 18px; }
+.medidor .topo-m { display: flex; justify-content: space-between; font-size: 14px; }
+.medidor .topo-m b { font: 600 17px var(--din); }
+.barra { position: relative; height: 10px; background: var(--painel-2); border-radius: 5px; margin-top: 6px; overflow: hidden; }
+.barra .faixa { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--verde) 30%, transparent); }
+.barra .valor { position: absolute; top: -2px; bottom: -2px; width: 3px; background: var(--texto); border-radius: 2px; }
+.medidor small { color: var(--ambar); font-size: 14px; display: block; margin-top: 4px; }
+.diagnosticos { list-style: none; padding: 0; margin: 18px 0 0; }
+.diagnosticos li { padding: 10px 12px; border-radius: 8px; background: var(--painel-2); margin-bottom: 8px; font-size: 14px; border-left: 3px solid var(--suave); }
+.diagnosticos li.erro { border-left-color: var(--vermelho); }
+.diagnosticos li.atencao { border-left-color: var(--ambar); }
+.diagnosticos li.ok { border-left-color: var(--verde); }
+
+/* ---------- glossário ---------- */
+#m-glossario { overflow: auto; }
+.glossario { max-width: 980px; margin: 0 auto; padding: 24px 24px 40px; width: 100%; }
+.glo-topo h2 { font: 600 26px var(--din); margin: 0; }
+.glo-topo p { color: var(--suave); margin: 4px 0 14px; }
+#glo-busca { width: 100%; background: var(--painel-2); border: 1px solid var(--linha); border-radius: 8px; padding: 10px 12px; }
+.glo-cats { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
+.glo-cats button { background: none; border: 1px solid var(--linha); border-radius: 16px; padding: 5px 12px; cursor: pointer; color: var(--suave); font-size: 14px; }
+.glo-cats button[aria-pressed="true"] { background: var(--painel-2); color: var(--texto); border-color: var(--suave); }
+.glo-lista { margin: 8px 0 0; }
+.glo-item { display: grid; grid-template-columns: 260px 1fr; gap: 20px; padding: 10px 0; border-top: 1px solid var(--linha); }
+.glo-item dt { display: flex; flex-direction: column; gap: 2px; }
+.glo-en { font: 600 16px var(--din); }
+.glo-pt { color: var(--azul); font-size: 14px; }
+.glo-item dd { margin: 0; }
+.glo-item dd small { display: block; color: var(--suave); margin-top: 2px; font-size: 14px; }
+.glo-item dd em { display: inline-block; margin-top: 4px; font-style: normal; font-size: 13px; color: var(--suave); border: 1px solid var(--linha); border-radius: 10px; padding: 1px 8px; }
+@media (max-width: 1500px) { .marca h1 small { display: none; } }
+@media (max-width: 1780px) { .modulos button[disabled] { display: none; } }
+@media (max-width: 1280px) {
+  #m-lab { grid-template-columns: 290px 1fr 290px; }
+  #m-equip { grid-template-columns: 1fr 320px; }
+  #m-jornada { grid-template-columns: 1fr 380px; }
+}
+/* elementos só do celular */
+.lab-abas, .lab-mini { display: none; }
+
+@media (max-width: 900px) {
+  html, body { height: auto; }
+  body { display: block; overflow-x: hidden; overflow-y: auto; font-size: 15px; }
+  /* topo em duas linhas: marca + unidade; abas roláveis */
+  .topo { flex-wrap: wrap; gap: 10px 12px; padding: 10px 14px 0; position: sticky; top: 0; z-index: 20; background: var(--bancada); }
+  .espectro { width: 30px; }
+  .marca { min-width: 0; flex: 1; }
+  .marca h1 { font-size: 15px; white-space: normal; line-height: 1.15; }
+  .u-extra { display: none; }
+  .seletor-unidade { flex: none; gap: 6px; }
+  .rot-unidade { display: none; }
+  .unidade { padding: 2px; flex: none; }
+  .unidade button { padding: 7px 10px; font-size: 14px; gap: 5px; }
+  .dica-unidade { width: min(300px, calc(100vw - 28px)); }
+  .modulos { order: 3; width: calc(100% + 28px); margin: 0 -14px; padding: 0 10px; overflow-x: auto; scrollbar-width: none; border-top: 1px solid var(--linha); }
+  .modulos::-webkit-scrollbar { display: none; }
+  .modulos button { padding: 10px 12px; border-radius: 0; font-size: 15px; border-bottom: 2px solid transparent; }
+  .modulos { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .nome-longo { display: none; }
+  .nome-curto { display: inline; }
+  .modulos button[aria-current="true"] { background: none; border-bottom-color: var(--vermelho); }
+  main { min-height: 0; }
+  .modulo { position: static; }
+  .modulo.ativo { display: block; }
+  .lateral, .ajustes, .leitura { border: 0; border-top: 1px solid var(--linha); overflow: visible; padding: 18px 16px; }
+  .rodape { gap: 12px; padding: 10px 16px 16px; }
+  .link-aviso { padding: 12px 6px; margin: -12px -6px; }
+
+  /* equipamento */
+  #m-equip .palco { height: 58vh; min-height: 340px; }
+  .config-3d { left: 10px; right: 10px; top: 10px; padding: 6px 10px; gap: 8px; }
+  .config-3d label { font-size: 14px; flex: 1 1 140px; }
+  .config-3d select { flex: 1; min-width: 0; }
+  .controles-3d { left: 10px; right: 10px; bottom: 10px; flex-wrap: wrap; gap: 8px 14px; padding: 8px 10px; }
+  .controles-3d label { font-size: 14px; }
+  .vistas { flex: 1 1 100%; }
+  .vistas button { flex: 1; padding: 6px 4px; font-size: 13.5px; }
+  .controles-3d select { flex: 1; min-width: 0; }
+  .controles-3d .btn { padding: 6px 10px; font-size: 14px; }
+  .dica { display: none !important; }
+
+  /* jornada */
+  #m-jornada .palco { height: auto; aspect-ratio: 1000 / 720; min-height: 0; }
+  #m-jornada .palco canvas { position: absolute; inset: 0; }
+  .controle-anim { left: 8px; right: 8px; bottom: 6px; transform: none; padding: 5px 10px; gap: 8px; font-size: 14px; }
+  .controle-anim input { flex: 1; width: auto; min-width: 0; }
+  .controle-anim output { min-width: 0; font-size: 14px; }
+  .jo-bt-rot { display: none; }
+  .jo-botoes button { padding: 6px 9px; font-size: 14px; }
+  .trilha { padding: 8px 10px; position: sticky; top: var(--topo-h, 98px); z-index: 5; background: var(--bancada); }
+  .trilha button[aria-current="true"] { flex-basis: 44px; flex-grow: 0; }
+  .trilha button[aria-current="true"] span { display: none; }
+  .passo-titulo { font-size: 22px; }
+  #m-jornada .navegacao { position: sticky; bottom: 0; padding: 10px 0; margin-top: 16px; border-top: 1px solid var(--linha); }
+  #m-jornada .navegacao .btn { flex: 1; }
+
+  /* laboratório: gráfico/amostra fixos no topo enquanto ajusta */
+  #m-lab.ativo { display: flex; flex-direction: column; }
+  #m-lab .area-grafico { order: -1; display: block; position: sticky; top: var(--topo-h, 98px); z-index: 6; background: var(--bancada); padding: 8px 12px 10px; border-bottom: 1px solid var(--linha); }
+  #m-lab .area-grafico .legenda { display: none; }
+  .lab-abas { display: flex; gap: 4px; margin-bottom: 6px; }
+  .lab-abas button { flex: 1; background: var(--painel); border: 1px solid var(--linha); border-radius: 6px; padding: 6px; color: var(--suave); font: 500 14px var(--din); }
+  .lab-abas button[aria-pressed="true"] { color: var(--texto); border-color: var(--suave); }
+  #m-lab .vista-amostra, #m-lab .grafico { height: 36vh; min-height: 220px; }
+  #m-lab .area-grafico[data-aba="grafico"] .vista-amostra, #m-lab .area-grafico[data-aba="amostra"] .grafico { display: none; }
+  .lab-mini { display: flex; justify-content: space-between; gap: 8px; margin-top: 6px; font: 500 14px var(--din); font-variant-numeric: tabular-nums; }
+  .lab-mini b { font-weight: 600; }
+  .lab-mini .alerta { color: var(--ambar); }
+
+  /* glossário */
+  .glossario { padding: 16px 14px 30px; }
+  .glo-item { grid-template-columns: 1fr; gap: 6px; }
+}
+@media (max-width: 420px) { .marca .serie { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.marca a.serie:hover { color: var(--texto); }
+.vista-amostra canvas[hidden]{display:none}
+.controles-3d label[hidden]{display:none}
+
+.dv.res-d2 td { font-size: 15px; padding: 6px 0; }
+.dv.res-d2 td:first-child { color: var(--suave); }
+
+.msg-3d {
+  position: absolute; left: 16px; right: 16px; margin-inline: auto; width: fit-content; top: 62px; z-index: 3; max-width: 560px;
+  background: color-mix(in srgb, var(--painel) 94%, transparent); border: 1px solid var(--linha); border-left: 3px solid var(--ambar);
+  padding: 10px 14px; border-radius: 8px; font-size: 15px;
+}
+.msg-3d[hidden] { display: none; }
+@media (max-width: 900px) { .msg-3d { top: 52px; font-size: 14px; padding: 8px 12px; } }
+
+.campo { position: relative; }
+.info-campo { position: static; display: inline-flex; vertical-align: middle; margin-left: 6px; }
+.info-btn {
+  width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--suave); background: none; color: var(--suave);
+  font: 600 12px/1 var(--corpo); padding: 0; cursor: help; display: inline-grid; place-items: center;
+}
+.info-btn:hover, .info-btn:focus-visible, .info-campo.aberto .info-btn { color: var(--texto); border-color: var(--texto); }
+.info-txt {
+  display: none; position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 15; pointer-events: none;
+  background: var(--painel-2); border: 1px solid var(--linha); border-left: 3px solid var(--azul); border-radius: 8px;
+  padding: 10px 12px; font: 400 14px/1.45 var(--corpo); color: var(--texto); box-shadow: 0 8px 24px rgb(0 0 0 / .35);
+  text-transform: none; letter-spacing: 0; white-space: normal;
+}
+.info-campo:hover .info-txt, .info-btn:focus-visible + .info-txt, .info-campo.aberto .info-txt { display: block; }
+.campo.check { display: flex; align-items: center; flex-wrap: wrap; }
+
+/* ---------- estudos de caso ---------- */
+main.casos { overflow-y: auto; }
+.caso-col { max-width: 860px; margin: 0 auto; padding: 20px 20px 40px; }
+.caso-col h2 { font: 600 19px var(--din); margin: 28px 0 10px; }
+.caso-intro { color: var(--suave); margin: 0 0 14px; }
+.caso-email { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 16px 20px; }
+.caso-email dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px solid var(--linha); }
+.caso-email dt { color: var(--suave); }
+.caso-email dd { margin: 0; }
+.caso-tab { overflow-x: auto; margin: 12px 0; }
+.caso-tab table { border-collapse: collapse; min-width: 100%; }
+.caso-tab th, .caso-tab td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--linha); white-space: nowrap; }
+.caso-tab thead th { color: var(--suave); font-weight: 500; }
+.caso-tab tbody th { font-weight: 400; }
+.caso-ensaios { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.caso-ensaios .btn { display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 56px; padding: 8px 12px; }
+.caso-ensaios .btn small { color: var(--suave); font-size: 14px; }
+.caso-res { background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; padding: 14px 16px; margin-top: 14px; scroll-margin-top: 12px; }
+.caso-res h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font: 600 17px var(--din); }
+.caso-ord { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--painel-2); font-size: 14px; }
+.caso-dias { margin-left: auto; color: var(--suave); font: 400 14px var(--corpo); }
+.caso-graf { display: block; width: 100%; height: 250px; }
+.caso-res p { margin: 8px 0 0; }
+.caso-mod { display: inline-block; margin-top: 8px; color: var(--azul); }
+.caso-barra { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 24px; padding: 12px 0; background: var(--bancada); border-top: 1px solid var(--linha); }
+.caso-op { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.caso-op label { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: var(--painel); border: 1px solid var(--linha); border-radius: 8px; cursor: pointer; }
+.caso-op label:has(input:checked) { border-color: var(--azul); }
+.caso-op input { margin-top: 5px; flex: none; }
+.caso-nota { font: 600 22px var(--din); color: var(--suave); margin-top: 8px; }
+.caso-nota span { font-size: 56px; color: var(--texto); }
+.caso-crit { border-collapse: collapse; width: 100%; margin-top: 10px; }
+.caso-crit th, .caso-crit td { padding: 8px 0; border-bottom: 1px solid var(--linha); text-align: left; font-weight: 400; vertical-align: top; }
+.caso-crit td { text-align: right; white-space: nowrap; }
+.caso-crit small { display: block; color: var(--suave); font-size: 14px; }
+.caso-ok { color: var(--verde); }
+.caso-erro { color: var(--vermelho); }
+.caso-interp { padding-left: 18px; }
+.caso-interp li { margin-bottom: 12px; }
+.caso-papel { font-size: 14px; padding: 1px 8px; border-radius: 10px; background: var(--painel-2); color: var(--suave); }
+.caso-papel.discrimina { color: var(--verde); }
+.caso-papel.desnecessario { color: var(--vermelho); }
+@media (max-width: 640px) {
+  .caso-col { padding: 14px 14px 32px; }
+  .caso-email { padding: 12px 14px; }
+  .caso-graf { height: 220px; }
+}
+
+</style>
+</head>
+<body>
+<script>
+(()=>{var w=s=>s.ensaios.filter(a=>a.papel==="discrimina").reduce((a,t)=>a+t.dias,0);function V(s,{ensaios:a=[],causa:t=null,resposta:i=null}){let d=s.ensaios.filter(l=>new Set(a).has(l.id)),r=l=>s.ensaios.filter(h=>h.papel===l),e=r("discrimina"),o=r("desnecessario"),x=d.filter(l=>l.papel==="discrimina").length,u=d.filter(l=>l.papel==="desnecessario").length,g=d.reduce((l,h)=>l+h.dias,0),m=w(s),M=s.respostas.find(l=>l.id===i),y=[{id:"causa",nome:"Causa correta",peso:40,obtido:t===s.causa?40:0},{id:"resposta",nome:"Retorno ao solicitante",peso:20,obtido:20*(M?M.pontos:0)},{id:"cobertura",nome:"Ensaios que discriminam",peso:20,obtido:e.length?20*x/e.length:20,comentario:`${x} de ${e.length}`},{id:"desnecessarios",nome:"Sem ensaios desnecess\xE1rios",peso:10,obtido:d.length?10*(1-u/Math.max(1,o.length)):0,comentario:`${u} pedido(s)`},{id:"dias",nome:"Tempo da investiga\xE7\xE3o",peso:10,obtido:g>0?10*Math.min(1,m/g):0,comentario:`${g} dia(s); m\xEDnimo ${m}`}];return{total:y.reduce((l,h)=>l+h.obtido,0),criterios:y}}var Q="#8f9caa",U="#2e3a47",X=s=>{let a=Math.sin(s*127.1+311.7)*43758.5453;return a-Math.floor(a)-.5},C=(s,a,t)=>Math.exp(-.5*((s-a)/t)**2),z={drx:{x0:5,x1:32,rot:"2\u03B8 (\xB0)",yRot:"intensidade (u.a.)",ticks:[5,10,15,20,25,30],y:(s,a,t,i)=>t*1.15+.03+.012*X(i+t*977)+s.reduce((d,[r,e])=>d+e/100*C(a,r,.11),0)},dsc:{x0:25,x1:250,rot:"temperatura (\xB0C)",yRot:"fluxo de calor (endo \u2193)",ticks:[50,100,150,200,250],y:(s,a)=>-6e-4*a-s.reduce((t,[i,d,r])=>t+d/100/r*C(a,i,r),0)},tga:{x0:25,x1:300,rot:"temperatura (\xB0C)",yRot:"massa (%)",ticks:[50,100,150,200,250,300],yTicks:!0,y:(s,a)=>100-s.reduce((t,[i,d,r])=>t+d/(1+Math.exp(-(a-i)/(r/4))),0)},psd:{x0:-1,x1:3,log:!0,rot:"tamanho (\xB5m)",yRot:"volume",ticks:[-1,0,1,2,3],y:(s,a)=>s.reduce((t,[i,d,r])=>t+d*C(a,Math.log10(i),Math.log10(r))/Math.log10(r),0)}};function O(s,a,t){let i=z[a.tipo],d=window.devicePixelRatio||1,r=s.clientWidth,e=s.clientHeight;s.width=r*d,s.height=e*d;let o=s.getContext("2d");o.setTransform(d,0,0,d,0,0),o.clearRect(0,0,r,e);let x=(n,f=400)=>{o.font=`${f} ${n}px "Segoe UI",system-ui,sans-serif`},u=i.yTicks?44:22,g=20,m=30,M=40,y=r-u-g,l=e-m-M,h=400,j=Array.from({length:h+1},(n,f)=>i.x0+(i.x1-i.x0)*f/h),I=t.map((n,f)=>j.map((L,E)=>i.y(a.dados[n.id],L,f,E))),D=I.flat(),k=Math.min(...D),A=Math.max(...D),S=(A-k)*.06,T=n=>u+(n-i.x0)/(i.x1-i.x0)*y,q=n=>m+l-(n-k+S)/(A-k+2*S)*l;o.strokeStyle=U,o.lineWidth=1,x(12),o.fillStyle=Q,o.textAlign="center";for(let n of i.ticks)o.beginPath(),o.moveTo(T(n),m),o.lineTo(T(n),m+l),o.stroke(),o.fillText(i.log?String(10**n).replace(".",","):n,T(n),m+l+16);if(o.fillText(i.rot,u+y/2,e-6),i.yTicks){o.textAlign="right";for(let n of[100,80,60,40])n>=k-S&&n<=A+S&&o.fillText(n,u-6,q(n)+4)}o.save(),o.translate(12,m+l/2),o.rotate(-Math.PI/2),o.textAlign="center",o.fillText(i.yRot,0,i.yTicks?-2:0),o.restore(),I.forEach((n,f)=>{o.strokeStyle=t[f].cor,o.lineWidth=2,o.beginPath(),n.forEach((L,E)=>E?o.lineTo(T(j[E]),q(L)):o.moveTo(T(j[E]),q(L))),o.stroke()});let P=u;x(13,600),o.textAlign="left";for(let n of t)o.fillStyle=n.cor,o.fillRect(P,12,16,3),o.fillText(n.nome,P+22,18),P+=30+o.measureText(n.nome).width}var b=JSON.parse(document.getElementById("conteudo").textContent),p=b.casos[0],F={discrimina:"Discrimina",apoia:"Apoia, sem decidir",desnecessario:"Desnecess\xE1rio"},v=s=>document.querySelector(s),B=s=>s.split(`
+`).join("<br>"),W=({cab:s,linhas:a})=>`<div class="caso-tab"><table><thead><tr>${s.map(t=>`<th>${t}</th>`).join("")}</tr></thead><tbody>${a.map(t=>`<tr>${t.map((i,d)=>d?`<td>${i}</td>`:`<th scope="row">${i}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;document.body.innerHTML=`
+<header class="topo">
+  <div class="marca"><a class="serie" href="index.html" title="Ver todos os equipamentos">${b.meta.serie}</a><h1>${b.meta.titulo}<small> \xB7 ${b.meta.subtitulo}</small></h1></div>
+</header>
+<main class="casos" id="casos"></main>
+<footer class="rodape"><span>${b.meta.aviso}</span><span title="${b.meta.versao}">${b.meta.versao.split(" \xB7 ")[0]}</span></footer>`;var $=v("#casos"),c;function N(){c={pedidos:[],causa:null,resposta:null},H()}var R=s=>p.ensaios.find(a=>a.id===s),J=()=>c.pedidos.reduce((s,a)=>s+R(a).dias,0);function Y(s,a){return`<article class="caso-res" id="res-${s.id}">
+    <h3><span class="caso-ord">${a+1}</span>${s.nome}<span class="caso-dias">${s.dias} dia${s.dias>1?"s":""}</span></h3>
+    ${s.tipo==="cartao"?W(s.dados):`<canvas class="caso-graf" data-e="${s.id}" role="img" aria-label="${s.nome}: ${s.leitura}"></canvas>`}
+    <p>${s.leitura}</p>
+    ${s.modulo?`<a class="caso-mod" href="${s.modulo.href}">Entender a t\xE9cnica: ${s.modulo.nome}</a>`:""}
+  </article>`}function _(){$.querySelectorAll("canvas.caso-graf").forEach(s=>{let a=R(s.dataset.e);new ResizeObserver(()=>O(s,a,p.amostras)).observe(s)})}function H(){let s=p.email;$.innerHTML=`<div class="caso-col">
+    <p class="caso-intro">Voc\xEA recebeu o e-mail abaixo. Pe\xE7a os ensaios que achar necess\xE1rios, na ordem que quiser; cada um custa dias. Quando tiver uma conclus\xE3o, responda ao solicitante.</p>
+    <article class="caso-email">
+      <dl><dt>De</dt><dd>${s.de}</dd><dt>Para</dt><dd>${s.para}</dd><dt>Assunto</dt><dd><b>${s.assunto}</b></dd></dl>
+      ${s.corpo.slice(0,-1).map(a=>`<p>${B(a)}</p>`).join("")}
+      ${W(s.tabela)}
+      <p>${B(s.corpo.at(-1))}</p>
+    </article>
+    <h2>Ensaios</h2>
+    <div class="caso-ensaios">${p.ensaios.map(a=>`<button class="btn" data-e="${a.id}" ${c.pedidos.includes(a.id)?"disabled":""}>${a.nome}<small>${a.dias} dia${a.dias>1?"s":""}${c.pedidos.includes(a.id)?" \xB7 pedido":""}</small></button>`).join("")}</div>
+    <div id="caso-resultados">${c.pedidos.map((a,t)=>Y(R(a),t)).join("")}</div>
+    <div class="caso-barra"><span>${c.pedidos.length} ensaio(s) \xB7 ${J()} dia(s)</span><button class="btn primario" id="concluir">Responder ao solicitante</button></div>
+  </div>`,$.querySelectorAll(".caso-ensaios button").forEach(a=>a.addEventListener("click",()=>{let t=a.dataset.e;c.pedidos.includes(t)||(c.pedidos.push(t),H(),document.getElementById("res-"+t).scrollIntoView({behavior:"smooth",block:"start"}))})),v("#concluir").addEventListener("click",G),_()}function G(){$.innerHTML=`<div class="caso-col">
+    <h2>Qual \xE9 a causa?</h2>
+    <fieldset class="caso-op">${p.hipoteses.map(a=>`<label><input type="radio" name="causa" value="${a.id}" ${c.causa===a.id?"checked":""}> ${a.texto}</label>`).join("")}</fieldset>
+    <h2>Qual retorno voc\xEA envia a ${p.email.de.split(" \xB7 ")[0]}?</h2>
+    <fieldset class="caso-op">${p.respostas.map(a=>`<label><input type="radio" name="resposta" value="${a.id}" ${c.resposta===a.id?"checked":""}> ${a.texto}</label>`).join("")}</fieldset>
+    <div class="caso-barra"><button class="btn" id="voltar">Voltar \xE0 investiga\xE7\xE3o</button><button class="btn primario" id="enviar" disabled>Enviar retorno</button></div>
+  </div>`;let s=()=>{v("#enviar").disabled=!(c.causa&&c.resposta)};$.querySelectorAll("input[type=radio]").forEach(a=>a.addEventListener("change",()=>{c[a.name]=a.value,s()})),s(),v("#voltar").addEventListener("click",H),v("#enviar").addEventListener("click",K),$.scrollTop=0}function K(){let s=V(p,{ensaios:c.pedidos,causa:c.causa,resposta:c.resposta}),a=e=>e.toLocaleString("pt-BR",{maximumFractionDigits:1}),t=c.causa===p.causa,i=p.respostas.find(e=>e.id===c.resposta),d=p.ensaios.filter(e=>e.papel==="discrimina"&&!c.pedidos.includes(e.id)),r=e=>`<li><b>${e.nome}</b> <span class="caso-papel ${e.papel}">${F[e.papel]}</span><br>${e.interpretacao}</li>`;$.innerHTML=`<div class="caso-col">
+    <div class="caso-nota"><span>${a(s.total)}</span>/100</div>
+    <table class="caso-crit"><tbody>${s.criterios.map(e=>`<tr><th scope="row">${e.nome}${e.comentario?`<small>${e.comentario}</small>`:""}</th><td>${a(e.obtido)} / ${e.peso}</td></tr>`).join("")}</tbody></table>
+    <h2>Causa</h2>
+    <p class="${t?"caso-ok":"caso-erro"}">${t?"Correta":"N\xE3o era essa"}: ${p.hipoteses.find(e=>e.id===p.causa).texto}.</p>
+    <h2>Seu retorno</h2>
+    <p>${i.comentario}</p>
+    <h2>O que cada ensaio pedido mostrava</h2>
+    <ul class="caso-interp">${c.pedidos.map(e=>r(R(e))).join("")||"<li>Voc\xEA respondeu sem pedir ensaios.</li>"}</ul>
+    ${d.length?`<h2>Ensaios que discriminavam e n\xE3o foram pedidos</h2><ul class="caso-interp">${d.map(r).join("")}</ul>`:""}
+    <h2>Caminho m\xEDnimo</h2>
+    <p>${p.ensaios.filter(e=>e.papel==="discrimina").map(e=>e.nome).join(", ")}: ${w(p)} dias.</p>
+    <div class="caso-barra"><button class="btn primario" id="denovo">Tentar de novo</button></div>
+  </div>`,v("#denovo").addEventListener("click",N),$.scrollTop=0}N();})();
+
+</script>
+</body>
+</html>
