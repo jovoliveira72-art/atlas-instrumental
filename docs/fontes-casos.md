@@ -1,6 +1,6 @@
 # Estudos de caso: fontes e escolhas
 
-Prévia (v0.1), fora do índice, pendente de revisão técnica.
+Prévia (v0.5), fora do índice, pendente de revisão técnica.
 
 ## Caso 1: mesmo IFA, dois fabricantes
 - Tudo é fictício: IFA X, fabricantes A e B, a solicitante e todos os números.
@@ -34,10 +34,12 @@ Inspirados em casos publicados (ver o catálogo no repositório-fonte); IFAs, pe
 - O DRX mostra um padrão novo, e a alíquota seca não volta à forma original.
 - O retorno de que secar não resolve é uma generalização que depende do sistema; validar com o setor.
 
-## Retorno e rubrica (v0.2)
-- Cada ensaio gera achados neutros. Na conclusão, a pessoa só pode citar os achados do e-mail e dos ensaios que pediu. O site monta o e-mail de retorno com a causa, as evidências citadas e a ação, e a solicitante responde conforme a ação escolhida.
-- Pesos (a validar): causa 35, evidências 25, ação 15, ensaios que discriminam 10, sem desnecessários 7,5, tempo 7,5.
-- Evidências: o argumento tem dois pontos, descartar forma cristalina diferente (DRX ou DSC) e mostrar a diferença física (PSD, microscopia ou BET). Cada ponto coberto vale metade dos 25; citar achado que não sustenta a causa (a reanálise do CQ) desconta 5. Com a causa errada, as evidências valem zero.
+## Retorno e rubrica (v0.5)
+- Cada ensaio gera achados neutros. Na conclusão, a pessoa só pode citar os achados do e-mail e dos ensaios que pediu. O site monta o e-mail de retorno com a causa, as evidências citadas e a ação, e o solicitante responde conforme a ação escolhida.
+- Pesos (a validar): causa 35, evidências 25, ação 15, sem desnecessários 5, tempo 20.
+- Evidências: cada caso tem dois pontos de argumento. Cada ponto coberto vale metade dos 25. Citar achado que não sustenta a causa desconta 5. Com a causa errada, as evidências valem zero.
+- Tempo: 20 × (dias mínimos ÷ dias usados). Só conta se pelo menos um ponto do argumento estiver sustentado.
+- Na v0.5 saiu o critério "ensaios que discriminam", que repetia o de evidências (só dá para citar achados de ensaios pedidos). Com isso, pedir todos os ensaios e acertar rende de 80 a 84, e o caminho mínimo continua em 100.
 
 ## Para a revisão técnica
 - Se a orientação preferencial descrita é plausível para agulhas de 20 a 80 µm, e como a moagem leve ou a preparação da amostra mudaria isso.

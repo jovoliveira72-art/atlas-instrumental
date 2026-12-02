@@ -16,7 +16,7 @@
     "titulo": "Estudos de caso",
     "subtitulo": "Investigações da pré-formulação",
     "aviso": "Casos fictícios, para treino: IFA, fabricantes, pessoas e números são inventados. Não use como referência de resultado.",
-    "versao": "v0.4 · conteúdo pendente de revisão técnica"
+    "versao": "v0.5 · conteúdo pendente de revisão técnica"
   },
   "casos": [
     {
@@ -2293,7 +2293,7 @@ button, select, input { font: inherit; color: inherit; }
 }
 .marca { display: flex; flex-direction: column; line-height: 1.15; }
 .marca h1 { font: 600 21px/1.1 var(--din); margin: 0; letter-spacing: .01em; white-space: nowrap; }
-.marca .serie { text-decoration: none; color: var(--suave); font: 500 12.5px var(--din); letter-spacing: .04em; white-space: nowrap; }
+.marca .serie { text-decoration: none; color: var(--suave); font: 500 14px var(--din); letter-spacing: .04em; white-space: nowrap; }
 .marca h1 small { font: 400 15px var(--din); color: var(--suave); }
 .espectro { width: 40px; height: 22px; flex: none; }
 .modulos { display: flex; gap: 4px; margin-left: 16px; }
@@ -2307,7 +2307,7 @@ button, select, input { font: inherit; color: inherit; }
 .modulos button[disabled] { opacity: .4; cursor: not-allowed; }
 /* seletor de módulo: rótulo visível e cara de controle (não de aba), para não passar despercebido */
 .seletor-unidade { margin-left: auto; display: flex; align-items: center; gap: 10px; position: relative; }
-.rot-unidade { font: 500 13px var(--din); color: var(--suave); letter-spacing: .03em; }
+.rot-unidade { font: 500 14px var(--din); color: var(--suave); letter-spacing: .03em; }
 .unidade {
   display: flex; border: 1px solid #3e4c5b; border-radius: 9px; padding: 3px; background: var(--painel);
 }
@@ -2336,7 +2336,7 @@ main { min-height: 0; position: relative; }
 .modulo { position: absolute; inset: 0; display: none; }
 .modulo.ativo { display: grid; }
 .rodape {
-  padding: 6px 20px; font-size: 13px; color: var(--suave); border-top: 1px solid var(--linha);
+  padding: 6px 20px; font-size: 14px; color: var(--suave); border-top: 1px solid var(--linha);
   display: flex; justify-content: space-between; gap: 16px;
 }
 
@@ -2361,7 +2361,7 @@ dialog.aviso form { display: flex; justify-content: flex-end; margin-top: 8px; }
 .palco canvas { display: block; width: 100%; height: 100%; }
 .dica {
   position: absolute; pointer-events: none; background: var(--painel-2); border: 1px solid var(--linha);
-  padding: 3px 8px; border-radius: 4px; font-size: 13px; display: none; white-space: nowrap;
+  padding: 3px 8px; border-radius: 4px; font-size: 14px; display: none; white-space: nowrap;
 }
 .controles-3d {
   position: absolute; left: 16px; bottom: 16px; display: flex; gap: 16px; align-items: center;
@@ -2378,7 +2378,7 @@ dialog.aviso form { display: flex; justify-content: flex-end; margin-top: 8px; }
 .rotulos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
 .mk {
   display: inline-grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%;
-  font: 600 12.5px/1 var(--din); background: var(--painel); color: var(--texto); border: 1.5px solid var(--suave);
+  font: 600 14px/1 var(--din); background: var(--painel); color: var(--texto); border: 1.5px solid var(--suave);
 }
 .mk.luz { border-color: var(--vermelho); color: #ffb4a9; }
 .mk.amostra { border-color: var(--ambar); color: var(--ambar); }
@@ -2412,7 +2412,7 @@ dialog.aviso form { display: flex; justify-content: flex-end; margin-top: 8px; }
 .proc-alerta { border-left: 3px solid var(--ambar); background: var(--painel-2); padding: 8px 10px; border-radius: 6px; font-size: 14px; }
 .proc-nav { display: flex; gap: 8px; margin-top: 14px; }
 .proc-nav .btn { flex: 1; }
-table.manut td { font: 400 13.5px var(--corpo); text-align: left; padding: 6px 4px; vertical-align: top; }
+table.manut td { font: 400 14px var(--corpo); text-align: left; padding: 6px 4px; vertical-align: top; }
 table.manut td:last-child { color: var(--suave); }
 .sem-webgl { pointer-events: none; position: absolute; inset: 0; display: grid; place-items: center; padding: 40px; text-align: center; color: var(--suave); }
 
@@ -2541,7 +2541,7 @@ table.modelos td { font-size: 15px; }
 
 .leitura { background: var(--painel); border-left: 1px solid var(--linha); overflow: auto; padding: 18px; }
 table.dv { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-table.dv th { font: 500 13px var(--din); color: var(--suave); text-align: right; padding: 4px 0; }
+table.dv th { font: 500 14px var(--din); color: var(--suave); text-align: right; padding: 4px 0; }
 table.dv th:first-child, table.dv td:first-child { text-align: left; }
 table.dv td { font: 600 18px var(--din); text-align: right; padding: 5px 0; border-top: 1px solid var(--linha); }
 table.dv td.desvio { font-size: 15px; }
@@ -2575,7 +2575,7 @@ table.dv td.desvio { font-size: 15px; }
 .glo-pt { color: var(--azul); font-size: 14px; }
 .glo-item dd { margin: 0; }
 .glo-item dd small { display: block; color: var(--suave); margin-top: 2px; font-size: 14px; }
-.glo-item dd em { display: inline-block; margin-top: 4px; font-style: normal; font-size: 13px; color: var(--suave); border: 1px solid var(--linha); border-radius: 10px; padding: 1px 8px; }
+.glo-item dd em { display: inline-block; margin-top: 4px; font-style: normal; font-size: 14px; color: var(--suave); border: 1px solid var(--linha); border-radius: 10px; padding: 1px 8px; }
 @media (max-width: 1500px) { .marca h1 small { display: none; } }
 @media (max-width: 1780px) { .modulos button[disabled] { display: none; } }
 @media (max-width: 1280px) {
@@ -2622,7 +2622,7 @@ table.dv td.desvio { font-size: 15px; }
   .controles-3d { left: 10px; right: 10px; bottom: 10px; flex-wrap: wrap; gap: 8px 14px; padding: 8px 10px; }
   .controles-3d label { font-size: 14px; }
   .vistas { flex: 1 1 100%; }
-  .vistas button { flex: 1; padding: 6px 4px; font-size: 13.5px; }
+  .vistas button { flex: 1; padding: 6px 4px; font-size: 14px; }
   .controles-3d select { flex: 1; min-width: 0; }
   .controles-3d .btn { padding: 6px 10px; font-size: 14px; }
   .dica { display: none !important; }
@@ -2679,8 +2679,8 @@ table.dv td.desvio { font-size: 15px; }
 .campo { position: relative; }
 .info-campo { position: static; display: inline-flex; vertical-align: middle; margin-left: 6px; }
 .info-btn {
-  width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--suave); background: none; color: var(--suave);
-  font: 600 12px/1 var(--corpo); padding: 0; cursor: help; display: inline-grid; place-items: center;
+  width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--suave); background: none; color: var(--suave);
+  font: 600 14px/1 var(--corpo); padding: 0; cursor: help; display: inline-grid; place-items: center;
 }
 .info-btn:hover, .info-btn:focus-visible, .info-campo.aberto .info-btn { color: var(--texto); border-color: var(--texto); }
 .info-txt {
@@ -2733,7 +2733,7 @@ main.casos { overflow-y: auto; }
 .caso-interp li { margin-bottom: 12px; }
 .caso-papel { font-size: 14px; padding: 1px 8px; border-radius: 10px; background: var(--painel-2); color: var(--suave); }
 .caso-papel.discrimina { color: var(--verde); }
-.caso-papel.desnecessario { color: var(--vermelho); }
+.caso-papel.desnecessario { color: #ff7a6b; } /* vermelho mais claro: 5,6:1 sobre o fundo da etiqueta */
 @media (max-width: 640px) {
   .caso-col { padding: 14px 14px 32px; }
   .caso-email { padding: 12px 14px; }
@@ -2753,50 +2753,50 @@ main.casos { overflow-y: auto; }
 </head>
 <body>
 <script>
-(()=>{var H=a=>a.ensaios.filter(o=>o.papel==="discrimina").reduce((o,e)=>o+e.dias,0),O=(a,o)=>[...a.email.achados,...a.ensaios.filter(e=>o.includes(e.id)).flatMap(e=>e.achados)];function N(a,{ensaios:o=[],causa:e=null,acao:s=null,citados:l=[]}){let p=a.ensaios.filter(n=>o.includes(n.id)),i=n=>a.ensaios.filter(u=>u.papel===n),t=i("discrimina"),j=i("desnecessario"),b=p.filter(n=>n.papel==="discrimina").length,q=p.filter(n=>n.papel==="desnecessario").length,h=p.reduce((n,u)=>n+u.dias,0),A=H(a),R=new Set(O(a,o).map(n=>n.id)),v=l.filter(n=>R.has(n)),{grupos:x,contra:M}=a.argumento,E=x.filter(n=>n.achados.some(u=>v.includes(u))),k=v.filter(n=>M.includes(n)).length,g=e===a.causa,S=a.acoes.find(n=>n.id===s),y=[{id:"causa",nome:"Causa correta",peso:35,obtido:g?35:0},{id:"argumento",nome:"Evid\xEAncias citadas",peso:25,obtido:g?Math.max(0,25*E.length/x.length-5*k):0,comentario:g?`${E.length} de ${x.length} pontos sustentados${k?`; ${k} achado(s) que n\xE3o sustentam a causa`:""}`:"sem causa correta, o argumento n\xE3o se sustenta"},{id:"acao",nome:"A\xE7\xE3o recomendada",peso:15,obtido:15*(S?S.pontos:0)},{id:"cobertura",nome:"Ensaios que discriminam",peso:10,obtido:t.length?10*b/t.length:10,comentario:`${b} de ${t.length}`},{id:"desnecessarios",nome:"Sem ensaios desnecess\xE1rios",peso:7.5,obtido:p.length?7.5*(1-q/Math.max(1,j.length)):0,comentario:`${q} pedido(s)`},{id:"dias",nome:"Tempo da investiga\xE7\xE3o",peso:7.5,obtido:h>0?7.5*Math.min(1,A/h):0,comentario:`${h} dia(s); m\xEDnimo ${A}`}];return{total:y.reduce((n,u)=>n+u.obtido,0),criterios:y,faltaram:x.filter(n=>!E.includes(n))}}var Y="#8f9caa",_="#2e3a47",G=a=>{let o=Math.sin(a*127.1+311.7)*43758.5453;return o-Math.floor(o)-.5},I=(a,o,e)=>Math.exp(-.5*((a-o)/e)**2),K={drx:{x0:5,x1:32,rot:"2\u03B8 (\xB0)",yRot:"intensidade (u.a.)",ticks:[5,10,15,20,25,30],y:(a,o,e,s)=>e*1.15+.03+.012*G(s+e*977)+a.reduce((l,[p,i,t=.11])=>l+i/100*I(o,p,t),0)},dsc:{x0:25,x1:250,rot:"temperatura (\xB0C)",yRot:"fluxo de calor (endo \u2193)",ticks:[50,100,150,200,250],y:(a,o)=>-6e-4*o-a.reduce((e,[s,l,p])=>e+l/100/p*I(o,s,p),0)},tga:{x0:25,x1:300,rot:"temperatura (\xB0C)",yRot:"massa (%)",ticks:[50,100,150,200,250,300],yTicks:!0,y:(a,o)=>100-a.reduce((e,[s,l,p])=>e+l/(1+Math.exp(-(o-s)/(p/4))),0)},psd:{x0:-1,x1:3,log:!0,rot:"tamanho (\xB5m)",yRot:"volume",ticks:[-1,0,1,2,3],y:(a,o)=>a.reduce((e,[s,l,p])=>e+l*I(o,Math.log10(s),Math.log10(p))/Math.log10(p),0)}};function W(a,o,e){let s=K[o.tipo],l=window.devicePixelRatio||1,p=a.clientWidth,i=a.clientHeight;a.width=p*l,a.height=i*l;let t=a.getContext("2d");t.setTransform(l,0,0,l,0,0),t.clearRect(0,0,p,i);let j=(d,T=400)=>{t.font=`${T} ${d}px "Segoe UI",system-ui,sans-serif`},b=s.yTicks?44:22,q=20,h=30,A=40,R=p-b-q,v=i-h-A,x=400,M=Array.from({length:x+1},(d,T)=>s.x0+(s.x1-s.x0)*T/x),E=e.map((d,T)=>M.map((P,L)=>s.y(o.dados[d.id],P,T,L))),k=E.flat(),g=Math.min(...k),S=Math.max(...k),y=(S-g)*.06,n=d=>b+(d-s.x0)/(s.x1-s.x0)*R,u=d=>h+v-(d-g+y)/(S-g+2*y)*v;t.strokeStyle=_,t.lineWidth=1,j(12),t.fillStyle=Y,t.textAlign="center";for(let d of s.ticks)t.beginPath(),t.moveTo(n(d),h),t.lineTo(n(d),h+v),t.stroke(),t.fillText(s.log?String(10**d).replace(".",","):d,n(d),h+v+16);if(t.fillText(s.rot,b+R/2,i-6),s.yTicks){t.textAlign="right";for(let d of[100,80,60,40])d>=g-y&&d<=S+y&&t.fillText(d,b-6,u(d)+4)}t.save(),t.translate(12,h+v/2),t.rotate(-Math.PI/2),t.textAlign="center",t.fillText(s.yRot,0,s.yTicks?-2:0),t.restore(),E.forEach((d,T)=>{t.strokeStyle=e[T].cor,t.lineWidth=2,t.beginPath(),d.forEach((P,L)=>L?t.lineTo(n(M[L]),u(P)):t.moveTo(n(M[L]),u(P))),t.stroke()});let w=b;j(13,600),t.textAlign="left";for(let d of e)t.fillStyle=d.cor,t.fillRect(w,12,16,3),t.fillText(d.nome,w+22,18),w+=30+t.measureText(d.nome).width}var $=JSON.parse(document.getElementById("conteudo").textContent),r,Z={discrimina:"Discrimina",apoia:"Apoia, sem decidir",desnecessario:"Desnecess\xE1rio"},f=a=>document.querySelector(a),Q=a=>a.split(`
-`).join("<br>"),X=({cab:a,linhas:o})=>`<div class="caso-tab"><table><thead><tr>${a.map(e=>`<th>${e}</th>`).join("")}</tr></thead><tbody>${o.map(e=>`<tr>${e.map((s,l)=>l?`<td>${s}</td>`:`<th scope="row">${s}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;document.body.innerHTML=`
+(()=>{var H=a=>a.ensaios.filter(o=>o.papel==="discrimina").reduce((o,e)=>o+e.dias,0),O=(a,o)=>[...a.email.achados,...a.ensaios.filter(e=>o.includes(e.id)).flatMap(e=>e.achados)];function N(a,{ensaios:o=[],causa:e=null,acao:s=null,citados:l=[]}){let p=a.ensaios.filter(c=>o.includes(c.id)),t=(c=>a.ensaios.filter(m=>m.papel===c))("desnecessario"),S=p.filter(c=>c.papel==="desnecessario").length,h=p.reduce((c,m)=>c+m.dias,0),A=H(a),b=new Set(O(a,o).map(c=>c.id)),q=l.filter(c=>b.has(c)),{grupos:v,contra:g}=a.argumento,x=v.filter(c=>c.achados.some(m=>q.includes(m))),y=q.filter(c=>g.includes(c)).length,k=e===a.causa,M=a.acoes.find(c=>c.id===s),T=[{id:"causa",nome:"Causa correta",peso:35,obtido:k?35:0},{id:"argumento",nome:"Evid\xEAncias citadas",peso:25,obtido:k?Math.max(0,25*x.length/v.length-5*y):0,comentario:k?`${x.length} de ${v.length} pontos sustentados${y?`; ${y} achado(s) que n\xE3o sustentam a causa`:""}`:"sem causa correta, o argumento n\xE3o se sustenta"},{id:"acao",nome:"A\xE7\xE3o recomendada",peso:15,obtido:15*(M?M.pontos:0)},{id:"desnecessarios",nome:"Sem ensaios desnecess\xE1rios",peso:5,obtido:p.length?5*(1-S/Math.max(1,t.length)):0,comentario:`${S} pedido(s)`},{id:"dias",nome:"Tempo da investiga\xE7\xE3o",peso:20,obtido:h>0&&x.length?20*Math.min(1,A/h):0,comentario:`${h} dia(s); m\xEDnimo ${A}`}];return{total:T.reduce((c,m)=>c+m.obtido,0),criterios:T,faltaram:v.filter(c=>!x.includes(c))}}var _="#8f9caa",G="#2e3a47",K=a=>{let o=Math.sin(a*127.1+311.7)*43758.5453;return o-Math.floor(o)-.5},I=(a,o,e)=>Math.exp(-.5*((a-o)/e)**2),Z={drx:{x0:5,x1:32,rot:"2\u03B8 (\xB0)",yRot:"intensidade (u.a.)",ticks:[5,10,15,20,25,30],y:(a,o,e,s)=>e*1.15+.03+.012*K(s+e*977)+a.reduce((l,[p,i,t=.11])=>l+i/100*I(o,p,t),0)},dsc:{x0:25,x1:250,rot:"temperatura (\xB0C)",yRot:"fluxo de calor (endo \u2193)",ticks:[50,100,150,200,250],y:(a,o)=>-6e-4*o-a.reduce((e,[s,l,p])=>e+l/100/p*I(o,s,p),0)},tga:{x0:25,x1:300,rot:"temperatura (\xB0C)",yRot:"massa (%)",ticks:[50,100,150,200,250,300],yTicks:!0,y:(a,o)=>100-a.reduce((e,[s,l,p])=>e+l/(1+Math.exp(-(o-s)/(p/4))),0)},psd:{x0:-1,x1:3,log:!0,rot:"tamanho (\xB5m)",yRot:"volume",ticks:[-1,0,1,2,3],y:(a,o)=>a.reduce((e,[s,l,p])=>e+l*I(o,Math.log10(s),Math.log10(p))/Math.log10(p),0)}};function W(a,o,e){let s=Z[o.tipo],l=window.devicePixelRatio||1,p=a.clientWidth,i=a.clientHeight;a.width=p*l,a.height=i*l;let t=a.getContext("2d");t.setTransform(l,0,0,l,0,0),t.clearRect(0,0,p,i);let S=(d,E=400)=>{t.font=`${E} ${d}px "Segoe UI",system-ui,sans-serif`},h=s.yTicks?44:22,A=20,b=30,q=40,v=p-h-A,g=i-b-q,x=400,y=Array.from({length:x+1},(d,E)=>s.x0+(s.x1-s.x0)*E/x),k=e.map((d,E)=>y.map((R,j)=>s.y(o.dados[d.id],R,E,j))),M=k.flat(),T=Math.min(...M),c=Math.max(...M),m=(c-T)*.06,L=d=>h+(d-s.x0)/(s.x1-s.x0)*v,w=d=>b+g-(d-T+m)/(c-T+2*m)*g;t.strokeStyle=G,t.lineWidth=1,S(12),t.fillStyle=_,t.textAlign="center";for(let d of s.ticks)t.beginPath(),t.moveTo(L(d),b),t.lineTo(L(d),b+g),t.stroke(),t.fillText(s.log?String(10**d).replace(".",","):d,L(d),b+g+16);if(t.fillText(s.rot,h+v/2,i-6),s.yTicks){t.textAlign="right";for(let d of[100,80,60,40])d>=T-m&&d<=c+m&&t.fillText(d,h-6,w(d)+4)}t.save(),t.translate(12,b+g/2),t.rotate(-Math.PI/2),t.textAlign="center",t.fillText(s.yRot,0,s.yTicks?-2:0),t.restore(),k.forEach((d,E)=>{t.strokeStyle=e[E].cor,t.lineWidth=2,t.beginPath(),d.forEach((R,j)=>j?t.lineTo(L(y[j]),w(R)):t.moveTo(L(y[j]),w(R))),t.stroke()});let D=h;S(13,600),t.textAlign="left";for(let d of e)t.fillStyle=d.cor,t.fillRect(D,12,16,3),t.fillText(d.nome,D+22,18),D+=30+t.measureText(d.nome).width}var $=JSON.parse(document.getElementById("conteudo").textContent),r,aa={discrimina:"Discrimina",apoia:"Apoia, sem decidir",desnecessario:"Desnecess\xE1rio"},f=a=>document.querySelector(a),Q=a=>a.split(`
+`).join("<br>"),z=({cab:a,linhas:o})=>`<div class="caso-tab"><table><thead><tr>${a.map(e=>`<th>${e}</th>`).join("")}</tr></thead><tbody>${o.map(e=>`<tr>${e.map((s,l)=>l?`<td>${s}</td>`:`<th scope="row">${s}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;document.body.innerHTML=`
 <header class="topo">
   <div class="marca"><a class="serie" href="index.html" title="Ver todos os equipamentos">${$.meta.serie}</a><h1>${$.meta.titulo}<small> \xB7 ${$.meta.subtitulo}</small></h1></div>
 </header>
 <main class="casos" id="casos"></main>
-<footer class="rodape"><span>${$.meta.aviso}</span><span title="${$.meta.versao}">${$.meta.versao.split(" \xB7 ")[0]}</span></footer>`;var m=f("#casos"),c;function z(){c={pedidos:[],causa:null,acao:null,citados:[]},F()}function J(a){r=$.casos.find(o=>o.id===a),history.replaceState(null,"","#"+a),z(),m.scrollTop=0}function B(){history.replaceState(null,"",location.pathname+location.search),m.innerHTML=`<div class="caso-col">
+<footer class="rodape"><span>${$.meta.aviso}</span><span title="${$.meta.versao}">${$.meta.versao.split(" \xB7 ")[0]}</span></footer>`;var u=f("#casos"),n;function J(){n={pedidos:[],causa:null,acao:null,citados:[]},F()}function Y(a){r=$.casos.find(o=>o.id===a),history.replaceState(null,"","#"+a),J(),u.scrollTop=0}function B(){history.replaceState(null,"",location.pathname+location.search),u.innerHTML=`<div class="caso-col">
     <p class="caso-intro">Cada caso come\xE7a com um e-mail de quem pediu a investiga\xE7\xE3o. Voc\xEA escolhe os ensaios, conclui e responde; no fim, v\xEA a nota e o caminho mais curto.</p>
     <div class="caso-lista">${$.casos.map(a=>`<button class="caso-card" data-c="${a.id}"><b>${a.titulo}</b><span>${a.resumo}</span></button>`).join("")}</div>
-  </div>`,m.querySelectorAll(".caso-card").forEach(a=>a.addEventListener("click",()=>J(a.dataset.c))),m.scrollTop=0}var aa=()=>'<button class="btn caso-volta" id="lista">\u2190 Todos os casos</button>',D=a=>r.ensaios.find(o=>o.id===a),oa=()=>c.pedidos.reduce((a,o)=>a+D(o).dias,0);function ea(a,o){return`<article class="caso-res" id="res-${a.id}">
+  </div>`,u.querySelectorAll(".caso-card").forEach(a=>a.addEventListener("click",()=>Y(a.dataset.c))),u.scrollTop=0}var oa=()=>'<button class="btn caso-volta" id="lista">\u2190 Todos os casos</button>',C=a=>r.ensaios.find(o=>o.id===a),ea=()=>n.pedidos.reduce((a,o)=>a+C(o).dias,0);function sa(a,o){return`<article class="caso-res" id="res-${a.id}">
     <h3><span class="caso-ord">${o+1}</span>${a.nome}<span class="caso-dias">${a.dias} dia${a.dias>1?"s":""}</span></h3>
-    ${a.tipo==="cartao"?X(a.dados):`<canvas class="caso-graf" data-e="${a.id}" role="img" aria-label="${a.nome}: ${a.leitura}"></canvas>`}
+    ${a.tipo==="cartao"?z(a.dados):`<canvas class="caso-graf" data-e="${a.id}" role="img" aria-label="${a.nome}: ${a.leitura}"></canvas>`}
     <p>${a.leitura}</p>
     ${a.modulo?`<a class="caso-mod" href="${a.modulo.href}">Entender a t\xE9cnica: ${a.modulo.nome}</a>`:""}
-  </article>`}function sa(){m.querySelectorAll("canvas.caso-graf").forEach(a=>{let o=D(a.dataset.e);new ResizeObserver(()=>W(a,o,r.amostras)).observe(a)})}function F(){let a=r.email;m.innerHTML=`<div class="caso-col">
-    ${aa()}
+  </article>`}var U=new ResizeObserver(a=>a.forEach(({target:o})=>W(o,C(o.dataset.e),r.amostras)));function ta(){U.disconnect(),u.querySelectorAll("canvas.caso-graf").forEach(a=>U.observe(a))}function F(){let a=r.email;u.innerHTML=`<div class="caso-col">
+    ${oa()}
     <p class="caso-intro">Voc\xEA recebeu o e-mail abaixo. Pe\xE7a os ensaios que achar necess\xE1rios, na ordem que quiser; cada um custa dias e gera achados. No retorno, voc\xEA s\xF3 poder\xE1 citar os achados que tiver.</p>
     <article class="caso-email">
       <dl><dt>De</dt><dd>${a.de}</dd><dt>Para</dt><dd>${a.para}</dd><dt>Assunto</dt><dd><b>${a.assunto}</b></dd></dl>
       ${a.corpo.slice(0,-1).map(o=>`<p>${Q(o)}</p>`).join("")}
-      ${X(a.tabela)}
+      ${z(a.tabela)}
       <p>${Q(a.corpo.at(-1))}</p>
     </article>
     <h2>Ensaios</h2>
-    <div class="caso-ensaios">${r.ensaios.map(o=>`<button class="btn" data-e="${o.id}" ${c.pedidos.includes(o.id)?"disabled":""}>${o.nome}<small>${o.dias} dia${o.dias>1?"s":""}${c.pedidos.includes(o.id)?" \xB7 pedido":""}</small></button>`).join("")}</div>
-    <div id="caso-resultados">${c.pedidos.map((o,e)=>ea(D(o),e)).join("")}</div>
-    <div class="caso-barra"><span>${c.pedidos.length} ensaio(s) \xB7 ${oa()} dia(s)</span><button class="btn primario" id="concluir">Responder ao solicitante</button></div>
-  </div>`,m.querySelectorAll(".caso-ensaios button").forEach(o=>o.addEventListener("click",()=>{let e=o.dataset.e;c.pedidos.includes(e)||(c.pedidos.push(e),F(),document.getElementById("res-"+e).scrollIntoView({behavior:"smooth",block:"start"}))})),f("#concluir").addEventListener("click",ta),f("#lista").addEventListener("click",B),sa()}var C=()=>r.email.de.split(" \xB7 ")[0];function V(){let a=r.hipoteses.find(s=>s.id===c.causa),o=r.acoes.find(s=>s.id===c.acao),e=O(r,c.pedidos).filter(s=>c.citados.includes(s.id));return`<article class="caso-email"><dl><dt>De</dt><dd>Pr\xE9-Formula\xE7\xE3o</dd><dt>Para</dt><dd>${r.email.de}</dd><dt>Assunto</dt><dd><b>Re: ${r.email.assunto}</b></dd></dl>
-    <p>Ol\xE1, ${C().split(" ")[0]}.</p>
+    <div class="caso-ensaios">${r.ensaios.map(o=>`<button class="btn" data-e="${o.id}" ${n.pedidos.includes(o.id)?"disabled":""}>${o.nome}<small>${o.dias} dia${o.dias>1?"s":""}${n.pedidos.includes(o.id)?" \xB7 pedido":""}</small></button>`).join("")}</div>
+    <div id="caso-resultados">${n.pedidos.map((o,e)=>sa(C(o),e)).join("")}</div>
+    <div class="caso-barra"><span>${n.pedidos.length} ensaio(s) \xB7 ${ea()} dia(s)</span><button class="btn primario" id="concluir">Responder ao solicitante</button></div>
+  </div>`,u.querySelectorAll(".caso-ensaios button").forEach(o=>o.addEventListener("click",()=>{let e=o.dataset.e;n.pedidos.includes(e)||(n.pedidos.push(e),F(),document.getElementById("res-"+e).scrollIntoView({behavior:"smooth",block:"start"}))})),f("#concluir").addEventListener("click",ia),f("#lista").addEventListener("click",B),ta()}var P=()=>r.email.de.split(" \xB7 ")[0];function V(){let a=r.hipoteses.find(s=>s.id===n.causa),o=r.acoes.find(s=>s.id===n.acao),e=O(r,n.pedidos).filter(s=>n.citados.includes(s.id));return`<article class="caso-email"><dl><dt>De</dt><dd>Pr\xE9-Formula\xE7\xE3o</dd><dt>Para</dt><dd>${r.email.de}</dd><dt>Assunto</dt><dd><b>Re: ${r.email.assunto}</b></dd></dl>
+    <p>Ol\xE1, ${P().split(" ")[0]}.</p>
     <p><b>Conclus\xE3o:</b> ${a?a.texto:'<span class="caso-falta">escolha a causa</span>'}.</p>
     <p><b>Evid\xEAncias:</b></p>${e.length?`<ul>${e.map(s=>`<li>${s.texto}</li>`).join("")}</ul>`:'<p class="caso-falta">nenhuma citada</p>'}
     <p><b>Recomenda\xE7\xE3o:</b> ${o?o.texto:'<span class="caso-falta">escolha a a\xE7\xE3o</span>'}</p>
-    <p>Abra\xE7o,<br>Pr\xE9-Formula\xE7\xE3o</p></article>`}function ta(){let a=[["Do e-mail",r.email.achados],...r.ensaios.filter(e=>c.pedidos.includes(e.id)).map(e=>[e.nome,e.achados])];m.innerHTML=`<div class="caso-col">
+    <p>Abra\xE7o,<br>Pr\xE9-Formula\xE7\xE3o</p></article>`}function ia(){let a=[["Do e-mail",r.email.achados],...r.ensaios.filter(e=>n.pedidos.includes(e.id)).map(e=>[e.nome,e.achados])];u.innerHTML=`<div class="caso-col">
     <h2>1. Qual \xE9 a causa?</h2>
-    <fieldset class="caso-op">${r.hipoteses.map(e=>`<label><input type="radio" name="causa" value="${e.id}" ${c.causa===e.id?"checked":""}> ${e.texto}</label>`).join("")}</fieldset>
+    <fieldset class="caso-op">${r.hipoteses.map(e=>`<label><input type="radio" name="causa" value="${e.id}" ${n.causa===e.id?"checked":""}> ${e.texto}</label>`).join("")}</fieldset>
     <h2>2. Que evid\xEAncias voc\xEA cita?</h2>
     <p class="caso-intro">S\xF3 aparecem os achados do e-mail e dos ensaios que voc\xEA pediu.</p>
-    ${a.map(([e,s])=>`<fieldset class="caso-op"><legend>${e}</legend>${s.map(l=>`<label><input type="checkbox" name="citados" value="${l.id}" ${c.citados.includes(l.id)?"checked":""}> ${l.texto}</label>`).join("")}</fieldset>`).join("")}
+    ${a.map(([e,s])=>`<fieldset class="caso-op"><legend>${e}</legend>${s.map(l=>`<label><input type="checkbox" name="citados" value="${l.id}" ${n.citados.includes(l.id)?"checked":""}> ${l.texto}</label>`).join("")}</fieldset>`).join("")}
     <h2>3. O que voc\xEA recomenda?</h2>
-    <fieldset class="caso-op">${r.acoes.map(e=>`<label><input type="radio" name="acao" value="${e.id}" ${c.acao===e.id?"checked":""}> ${e.texto}</label>`).join("")}</fieldset>
-    <h2>Seu retorno a ${C()}</h2>
+    <fieldset class="caso-op">${r.acoes.map(e=>`<label><input type="radio" name="acao" value="${e.id}" ${n.acao===e.id?"checked":""}> ${e.texto}</label>`).join("")}</fieldset>
+    <h2>Seu retorno a ${P()}</h2>
     <div id="previa">${V()}</div>
     <div class="caso-barra"><button class="btn" id="voltar">Voltar \xE0 investiga\xE7\xE3o</button><button class="btn primario" id="enviar" disabled>Enviar retorno</button></div>
-  </div>`;let o=()=>{f("#enviar").disabled=!(c.causa&&c.acao),f("#previa").innerHTML=V()};m.querySelectorAll("input").forEach(e=>e.addEventListener("change",()=>{e.name==="citados"?c.citados=[...m.querySelectorAll("input[name=citados]:checked")].map(s=>s.value):c[e.name]=e.value,o()})),o(),f("#voltar").addEventListener("click",F),f("#enviar").addEventListener("click",ia),m.scrollTop=0}function ia(){let a=N(r,{ensaios:c.pedidos,causa:c.causa,acao:c.acao,citados:c.citados}),o=i=>i.toLocaleString("pt-BR",{maximumFractionDigits:1}),e=c.causa===r.causa,s=r.acoes.find(i=>i.id===c.acao),l=r.ensaios.filter(i=>i.papel==="discrimina"&&!c.pedidos.includes(i.id)),p=i=>`<li><b>${i.nome}</b> <span class="caso-papel ${i.papel}">${Z[i.papel]}</span><br>${i.interpretacao}</li>`;m.innerHTML=`<div class="caso-col">
+  </div>`;let o=()=>{f("#enviar").disabled=!(n.causa&&n.acao),f("#previa").innerHTML=V()};u.querySelectorAll("input").forEach(e=>e.addEventListener("change",()=>{e.name==="citados"?n.citados=[...u.querySelectorAll("input[name=citados]:checked")].map(s=>s.value):n[e.name]=e.value,o()})),o(),f("#voltar").addEventListener("click",F),f("#enviar").addEventListener("click",na),u.scrollTop=0}function na(){let a=N(r,{ensaios:n.pedidos,causa:n.causa,acao:n.acao,citados:n.citados}),o=i=>i.toLocaleString("pt-BR",{maximumFractionDigits:1}),e=n.causa===r.causa,s=r.acoes.find(i=>i.id===n.acao),l=r.ensaios.filter(i=>i.papel==="discrimina"&&!n.pedidos.includes(i.id)),p=i=>`<li><b>${i.nome}</b> <span class="caso-papel ${i.papel}">${aa[i.papel]}</span><br>${i.interpretacao}</li>`;u.innerHTML=`<div class="caso-col">
     <div class="caso-nota"><span>${o(a.total)}</span>/100</div>
     <table class="caso-crit"><tbody>${a.criterios.map(i=>`<tr><th scope="row">${i.nome}${i.comentario?`<small>${i.comentario}</small>`:""}</th><td>${o(i.obtido)} / ${o(i.peso)}</td></tr>`).join("")}</tbody></table>
     <h2>Causa</h2>
@@ -2804,15 +2804,15 @@ main.casos { overflow-y: auto; }
     ${e&&a.faltaram.length?`<p>Faltou evid\xEAncia para ${a.faltaram.map(i=>i.nome).join(" e para ")}.</p>`:""}
     <h2>Seu retorno</h2>
     ${V()}
-    <h2>Resposta de ${C()}</h2>
-    <article class="caso-email"><p>${s.retorno}</p><p>${C()}</p></article>
+    <h2>Resposta de ${P()}</h2>
+    <article class="caso-email"><p>${s.retorno}</p><p>${P()}</p></article>
     <h2>O que cada ensaio pedido mostrava</h2>
-    <ul class="caso-interp">${c.pedidos.map(i=>p(D(i))).join("")||"<li>Voc\xEA respondeu sem pedir ensaios.</li>"}</ul>
+    <ul class="caso-interp">${n.pedidos.map(i=>p(C(i))).join("")||"<li>Voc\xEA respondeu sem pedir ensaios.</li>"}</ul>
     ${l.length?`<h2>Ensaios que discriminavam e n\xE3o foram pedidos</h2><ul class="caso-interp">${l.map(p).join("")}</ul>`:""}
     <h2>Caminho m\xEDnimo</h2>
     <p>${r.ensaios.filter(i=>i.papel==="discrimina").map(i=>i.nome).join(", ")}: ${H(r)} dias.</p>
     <div class="caso-barra"><button class="btn" id="lista">Outro caso</button><button class="btn primario" id="denovo">Tentar de novo</button></div>
-  </div>`,f("#denovo").addEventListener("click",z),f("#lista").addEventListener("click",B),m.scrollTop=0}var U=$.casos.find(a=>"#"+a.id===location.hash);U?J(U.id):B();})();
+  </div>`,f("#denovo").addEventListener("click",J),f("#lista").addEventListener("click",B),u.scrollTop=0}var X=$.casos.find(a=>"#"+a.id===location.hash);X?Y(X.id):B();})();
 
 </script>
 </body>
