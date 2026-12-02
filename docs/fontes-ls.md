@@ -97,3 +97,9 @@ No laboratório: vácuo alvo, limites e "caminho do pó" (livre, vazamento, entu
 ## v0.13 — Ajuda nos parâmetros do laboratório
 - Cada campo do laboratório (ULM e Tornado) ganhou um "i" com um resumo de como o parâmetro afeta a curva.
 - Os textos seguem as regras já documentadas acima: faixas de obscuração (difração 8–12%, PIDS 40–60%, Tornado 4–8%), duração mínima de 10 s e 90 s com PIDS, 5 a 30 cm³ no Tornado, LED de vácuo fora dos limites. Os pontos que são escolha do simulador estão marcados no texto: os 30 s de ultrassom durante o carregamento e o efeito do vácuo sobre os aglomerados (hipótese, sem fonte).
+
+### Etapas "Por que o resultado é em volume" e "Duas populações (dois picos)" (v0.15)
+- São as mesmas animações didáticas do Mastersizer, com os rótulos do LS (d10, d50, d90). Entram depois de "Resultado e relatório" nas duas jornadas.
+- Volume contra número: 1000 partículas de 1 µm e uma grande; as porcentagens saem da conta d³ e os picos são desenhos ilustrativos.
+- Dois picos: mistura fictícia de duas lognormais em volume (8 µm, σg 1,6; 150 µm, σg 1,5). Os percentis são calculados sobre a curva somada.
+- Para a revisão técnica: os testes de artefato. No ULM: tempo de ultrassom, bolhas e velocidade da bomba, diluente desgaseificado. No Tornado: comparação com a medição úmida, porque ele não tem ultrassom. Em ambos: troca de modelo óptico e resíduo.
