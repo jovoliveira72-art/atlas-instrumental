@@ -100,3 +100,8 @@ Use esta lista para revisar. Os manuais citados estão em `materiais/`.
 
 ## Etapa "Por que o resultado é em volume"
 Exemplo didático escolhido pelo projeto (1000 partículas de 1 µm e uma partícula grande); a relação volume ∝ d³ e a distribuição em volume da difração laser seguem a ISO 13320. Os picos são desenhos ilustrativos, não saídas do software.
+
+### Etapa "Duas populações (dois picos)" (v0.26)
+- Mistura didática de duas lognormais em volume: finos com mediana 8 µm (σg 1,6) e grossos com mediana 150 µm (σg 1,5). Valores fictícios, escolhidos para os picos ficarem bem separados.
+- Dv10, Dv50 e Dv90 são calculados sobre a curva somada, como no software. "Vale" quer dizer que a frequência no Dv50 é menor que 15% do pico mais alto; é um critério só para o texto da tela.
+- Pontos para a revisão técnica: os critérios para descartar artefatos (ultrassom ou pressão para aglomerados, desgaseificação para bolhas, índice de refração e resíduo para picos finos fantasma) e a menção aos modelos de análise do software (uso geral e múltiplos modos estreitos).
