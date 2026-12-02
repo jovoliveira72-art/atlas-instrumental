@@ -9,8 +9,10 @@ Prévia (v0.1), fora do índice, pendente de revisão técnica.
 - Os percentis da PSD são calculados a partir dos modos da ficha (soma de lognormais em volume).
 - Papéis dos ensaios: DRX, DSC, PSD e microscopia discriminam; BET e TGA apoiam (a TGA também descartaria solvato orgânico, que o Karl Fischer não vê, mas o DSC já descarta); a reanálise de teor e impurezas é desnecessária.
 
-## Rubrica (pesos a validar)
-Causa 40, retorno 20, ensaios que discriminam 20, sem desnecessários 10, tempo em relação ao mínimo 10. Sem nenhum ensaio, os critérios "sem desnecessários" e "tempo" valem zero.
+## Retorno e rubrica (v0.2)
+- Cada ensaio gera achados neutros. Na conclusão, a pessoa só pode citar os achados do e-mail e dos ensaios que pediu. O site monta o e-mail de retorno com a causa, as evidências citadas e a ação, e a solicitante responde conforme a ação escolhida.
+- Pesos (a validar): causa 35, evidências 25, ação 15, ensaios que discriminam 10, sem desnecessários 7,5, tempo 7,5.
+- Evidências: o argumento tem dois pontos, descartar forma cristalina diferente (DRX ou DSC) e mostrar a diferença física (PSD, microscopia ou BET). Cada ponto coberto vale metade dos 25; citar achado que não sustenta a causa (a reanálise do CQ) desconta 5. Com a causa errada, as evidências valem zero.
 
 ## Para a revisão técnica
 - Se a orientação preferencial descrita é plausível para agulhas de 20 a 80 µm, e como a moagem leve ou a preparação da amostra mudaria isso.

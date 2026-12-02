@@ -16,7 +16,7 @@
     "titulo": "Estudos de caso",
     "subtitulo": "Investigações da pré-formulação",
     "aviso": "Casos fictícios, para treino: IFA, fabricantes, pessoas e números são inventados. Não use como referência de resultado.",
-    "versao": "v0.1 · conteúdo pendente de revisão técnica"
+    "versao": "v0.2 · conteúdo pendente de revisão técnica"
   },
   "casos": [
     {
@@ -67,7 +67,21 @@
               "95%"
             ]
           ]
-        }
+        },
+        "achados": [
+          {
+            "id": "m_kf",
+            "texto": "Água baixa e igual nos dois (Karl Fischer)"
+          },
+          {
+            "id": "m_esp",
+            "texto": "Teor, impurezas e IV iguais e conformes nos dois"
+          },
+          {
+            "id": "m_dis",
+            "texto": "Dissolução de B um pouco maior que a de A"
+          }
+        ]
       },
       "amostras": [
         {
@@ -111,6 +125,20 @@
       "ensaios": [
         {
           "id": "drx",
+          "achados": [
+            {
+              "id": "drx_pos",
+              "texto": "Picos de DRX nas mesmas posições em A e B"
+            },
+            {
+              "id": "drx_int",
+              "texto": "Intensidades relativas diferentes em B (8,4° e 16,9° mais fortes)"
+            },
+            {
+              "id": "drx_halo",
+              "texto": "Nenhum halo amorfo no DRX"
+            }
+          ],
           "nome": "Difração de raios X (DRX)",
           "dias": 1,
           "tipo": "drx",
@@ -210,6 +238,12 @@
         },
         {
           "id": "dsc",
+          "achados": [
+            {
+              "id": "dsc_fus",
+              "texto": "Mesma fusão no DSC (186 °C), sem eventos antes"
+            }
+          ],
           "nome": "Calorimetria (DSC)",
           "dias": 1,
           "tipo": "dsc",
@@ -239,6 +273,12 @@
         },
         {
           "id": "psd",
+          "achados": [
+            {
+              "id": "psd_fino",
+              "texto": "B muito mais fino (Dv50 de 22 µm contra 95 µm), com finos abaixo de 10 µm"
+            }
+          ],
           "nome": "Tamanho de partícula (difração laser)",
           "dias": 1,
           "tipo": "psd",
@@ -273,6 +313,16 @@
         },
         {
           "id": "micro",
+          "achados": [
+            {
+              "id": "mic_hab",
+              "texto": "B em agulhas finas; A em prismas curtos"
+            },
+            {
+              "id": "mic_agl",
+              "texto": "Aglomerados raros nos dois"
+            }
+          ],
           "nome": "Microscopia óptica",
           "dias": 1,
           "tipo": "cartao",
@@ -311,6 +361,12 @@
         },
         {
           "id": "bet",
+          "achados": [
+            {
+              "id": "bet_area",
+              "texto": "Área superficial de B cerca de 3 vezes maior"
+            }
+          ],
           "nome": "Área superficial (BET)",
           "dias": 2,
           "tipo": "cartao",
@@ -334,6 +390,12 @@
         },
         {
           "id": "tga",
+          "achados": [
+            {
+              "id": "tga_perda",
+              "texto": "Sem perda de massa relevante até 150 °C nos dois"
+            }
+          ],
           "nome": "Termogravimetria (TGA)",
           "dias": 1,
           "tipo": "tga",
@@ -373,6 +435,12 @@
         },
         {
           "id": "hplc",
+          "achados": [
+            {
+              "id": "hplc_igual",
+              "texto": "Reanálise de teor e impurezas igual ao certificado"
+            }
+          ],
           "nome": "Pedir ao CQ reanálise de teor e impurezas",
           "dias": 3,
           "tipo": "cartao",
@@ -400,30 +468,52 @@
           "interpretacao": "Teor e impurezas já vieram no e-mail e não explicam um problema de fluxo. Três dias de espera sem informação nova."
         }
       ],
-      "respostas": [
+      "argumento": {
+        "grupos": [
+          {
+            "nome": "descartar forma cristalina diferente (DRX ou DSC)",
+            "achados": [
+              "drx_pos",
+              "dsc_fus"
+            ]
+          },
+          {
+            "nome": "mostrar a diferença física (PSD, microscopia ou BET)",
+            "achados": [
+              "psd_fino",
+              "mic_hab",
+              "bet_area"
+            ]
+          }
+        ],
+        "contra": [
+          "hplc_igual"
+        ]
+      },
+      "acoes": [
         {
-          "id": "r1",
+          "id": "a1",
           "pontos": 1,
-          "texto": "Os dois fabricantes fornecem a mesma forma cristalina (DRX e DSC iguais). A diferença é física: B cristaliza em agulhas finas, menores e com mais finos, o que explica o fluxo ruim e a variação de peso. Sugerimos incluir distribuição de tamanho (e hábito, se possível) na especificação do fabricante B, ou avaliar granulação para a mistura com B.",
-          "comentario": "Causa e evidência certas, com uma ação proporcional: especificar o atributo que a especificação não controlava, ou adaptar o processo."
+          "texto": "Incluir distribuição de tamanho (e hábito, se possível) na especificação do fabricante B, ou avaliar granulação para a mistura com B.",
+          "carla": "Faz sentido. Vou pedir ao fornecedor B uma proposta de especificação de tamanho e, em paralelo, testar uma granulação simples. Obrigada!"
         },
         {
-          "id": "r2",
+          "id": "a2",
           "pontos": 0,
-          "texto": "B fornece outro polimorfo do IFA X: o DRX mostra intensidades diferentes. Recomendamos reprovar o fabricante B.",
-          "comentario": "Intensidades diferentes com picos nas mesmas posições são orientação preferencial, não forma nova; o DSC confirma a mesma forma. Reprovar B perderia uma fonte pelo motivo errado."
+          "texto": "Reprovar o fabricante B.",
+          "carla": "Repassei ao fornecedor B, e eles contestaram: o DRX e o DSC deles batem com os de A, e o IFA atende à especificação. Ficamos sem fonte alternativa e sem saber o que mudar."
         },
         {
-          "id": "r3",
+          "id": "a3",
           "pontos": 0,
-          "texto": "Os dois lotes atendem à especificação; a diferença no piloto deve ser variação de processo. Sugerimos repetir o lote piloto.",
-          "comentario": "A especificação atual não controla tamanho nem hábito; por isso os dois passam. Repetir o lote sem mudar nada deve repetir o problema."
+          "texto": "Nenhuma ação sobre o IFA: os dois atendem à especificação. Repetir o lote piloto.",
+          "carla": "Repetimos o piloto com o mesmo lote de B e o problema voltou igual: fluxo ruim e CV de peso de 3,6%. Perdemos uma semana."
         },
         {
-          "id": "r4",
+          "id": "a4",
           "pontos": 0.25,
-          "texto": "Não identificamos a causa. Solicitamos novos lotes dos dois fabricantes para repetir todas as análises.",
-          "comentario": "Novos lotes ajudam a confirmar a reprodutibilidade, mas os dados já explicam a diferença: o retorno atrasa a decisão sem acrescentar."
+          "texto": "Pedir novos lotes dos dois fabricantes e repetir todas as análises.",
+          "carla": "Pedimos os lotes; devem chegar em três semanas. Até lá, a qualificação de B fica parada."
         }
       ]
     }
@@ -908,54 +998,70 @@ main.casos { overflow-y: auto; }
   .caso-email { padding: 12px 14px; }
   .caso-graf { height: 220px; }
 }
+.caso-op legend { color: var(--suave); padding: 0; margin: 6px 0 2px; }
+.caso-email ul { margin: 0 0 10px; padding-left: 20px; }
+.caso-falta { color: var(--suave); font-style: italic; }
 
 </style>
 </head>
 <body>
 <script>
-(()=>{var w=s=>s.ensaios.filter(a=>a.papel==="discrimina").reduce((a,t)=>a+t.dias,0);function V(s,{ensaios:a=[],causa:t=null,resposta:i=null}){let d=s.ensaios.filter(l=>new Set(a).has(l.id)),r=l=>s.ensaios.filter(h=>h.papel===l),e=r("discrimina"),o=r("desnecessario"),x=d.filter(l=>l.papel==="discrimina").length,u=d.filter(l=>l.papel==="desnecessario").length,g=d.reduce((l,h)=>l+h.dias,0),m=w(s),M=s.respostas.find(l=>l.id===i),y=[{id:"causa",nome:"Causa correta",peso:40,obtido:t===s.causa?40:0},{id:"resposta",nome:"Retorno ao solicitante",peso:20,obtido:20*(M?M.pontos:0)},{id:"cobertura",nome:"Ensaios que discriminam",peso:20,obtido:e.length?20*x/e.length:20,comentario:`${x} de ${e.length}`},{id:"desnecessarios",nome:"Sem ensaios desnecess\xE1rios",peso:10,obtido:d.length?10*(1-u/Math.max(1,o.length)):0,comentario:`${u} pedido(s)`},{id:"dias",nome:"Tempo da investiga\xE7\xE3o",peso:10,obtido:g>0?10*Math.min(1,m/g):0,comentario:`${g} dia(s); m\xEDnimo ${m}`}];return{total:y.reduce((l,h)=>l+h.obtido,0),criterios:y}}var Q="#8f9caa",U="#2e3a47",X=s=>{let a=Math.sin(s*127.1+311.7)*43758.5453;return a-Math.floor(a)-.5},C=(s,a,t)=>Math.exp(-.5*((s-a)/t)**2),z={drx:{x0:5,x1:32,rot:"2\u03B8 (\xB0)",yRot:"intensidade (u.a.)",ticks:[5,10,15,20,25,30],y:(s,a,t,i)=>t*1.15+.03+.012*X(i+t*977)+s.reduce((d,[r,e])=>d+e/100*C(a,r,.11),0)},dsc:{x0:25,x1:250,rot:"temperatura (\xB0C)",yRot:"fluxo de calor (endo \u2193)",ticks:[50,100,150,200,250],y:(s,a)=>-6e-4*a-s.reduce((t,[i,d,r])=>t+d/100/r*C(a,i,r),0)},tga:{x0:25,x1:300,rot:"temperatura (\xB0C)",yRot:"massa (%)",ticks:[50,100,150,200,250,300],yTicks:!0,y:(s,a)=>100-s.reduce((t,[i,d,r])=>t+d/(1+Math.exp(-(a-i)/(r/4))),0)},psd:{x0:-1,x1:3,log:!0,rot:"tamanho (\xB5m)",yRot:"volume",ticks:[-1,0,1,2,3],y:(s,a)=>s.reduce((t,[i,d,r])=>t+d*C(a,Math.log10(i),Math.log10(r))/Math.log10(r),0)}};function O(s,a,t){let i=z[a.tipo],d=window.devicePixelRatio||1,r=s.clientWidth,e=s.clientHeight;s.width=r*d,s.height=e*d;let o=s.getContext("2d");o.setTransform(d,0,0,d,0,0),o.clearRect(0,0,r,e);let x=(n,f=400)=>{o.font=`${f} ${n}px "Segoe UI",system-ui,sans-serif`},u=i.yTicks?44:22,g=20,m=30,M=40,y=r-u-g,l=e-m-M,h=400,j=Array.from({length:h+1},(n,f)=>i.x0+(i.x1-i.x0)*f/h),I=t.map((n,f)=>j.map((L,E)=>i.y(a.dados[n.id],L,f,E))),D=I.flat(),k=Math.min(...D),A=Math.max(...D),S=(A-k)*.06,T=n=>u+(n-i.x0)/(i.x1-i.x0)*y,q=n=>m+l-(n-k+S)/(A-k+2*S)*l;o.strokeStyle=U,o.lineWidth=1,x(12),o.fillStyle=Q,o.textAlign="center";for(let n of i.ticks)o.beginPath(),o.moveTo(T(n),m),o.lineTo(T(n),m+l),o.stroke(),o.fillText(i.log?String(10**n).replace(".",","):n,T(n),m+l+16);if(o.fillText(i.rot,u+y/2,e-6),i.yTicks){o.textAlign="right";for(let n of[100,80,60,40])n>=k-S&&n<=A+S&&o.fillText(n,u-6,q(n)+4)}o.save(),o.translate(12,m+l/2),o.rotate(-Math.PI/2),o.textAlign="center",o.fillText(i.yRot,0,i.yTicks?-2:0),o.restore(),I.forEach((n,f)=>{o.strokeStyle=t[f].cor,o.lineWidth=2,o.beginPath(),n.forEach((L,E)=>E?o.lineTo(T(j[E]),q(L)):o.moveTo(T(j[E]),q(L))),o.stroke()});let P=u;x(13,600),o.textAlign="left";for(let n of t)o.fillStyle=n.cor,o.fillRect(P,12,16,3),o.fillText(n.nome,P+22,18),P+=30+o.measureText(n.nome).width}var b=JSON.parse(document.getElementById("conteudo").textContent),p=b.casos[0],F={discrimina:"Discrimina",apoia:"Apoia, sem decidir",desnecessario:"Desnecess\xE1rio"},v=s=>document.querySelector(s),B=s=>s.split(`
-`).join("<br>"),W=({cab:s,linhas:a})=>`<div class="caso-tab"><table><thead><tr>${s.map(t=>`<th>${t}</th>`).join("")}</tr></thead><tbody>${a.map(t=>`<tr>${t.map((i,d)=>d?`<td>${i}</td>`:`<th scope="row">${i}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;document.body.innerHTML=`
+(()=>{var H=a=>a.ensaios.filter(e=>e.papel==="discrimina").reduce((e,o)=>e+o.dias,0),I=(a,e)=>[...a.email.achados,...a.ensaios.filter(o=>e.includes(o.id)).flatMap(o=>o.achados)];function F(a,{ensaios:e=[],causa:o=null,acao:s=null,citados:l=[]}){let p=a.ensaios.filter(n=>e.includes(n.id)),t=n=>a.ensaios.filter(m=>m.papel===n),i=t("discrimina"),A=t("desnecessario"),$=p.filter(n=>n.papel==="discrimina").length,R=p.filter(n=>n.papel==="desnecessario").length,u=p.reduce((n,m)=>n+m.dias,0),q=H(a),L=new Set(I(a,e).map(n=>n.id)),f=l.filter(n=>L.has(n)),{grupos:v,contra:k}=a.argumento,E=v.filter(n=>n.achados.some(m=>f.includes(m))),M=f.filter(n=>k.includes(n)).length,b=o===a.causa,S=a.acoes.find(n=>n.id===s),g=[{id:"causa",nome:"Causa correta",peso:35,obtido:b?35:0},{id:"argumento",nome:"Evid\xEAncias citadas",peso:25,obtido:b?Math.max(0,25*E.length/v.length-5*M):0,comentario:b?`${E.length} de ${v.length} pontos sustentados${M?`; ${M} achado(s) que n\xE3o sustentam a causa`:""}`:"sem causa correta, o argumento n\xE3o se sustenta"},{id:"acao",nome:"A\xE7\xE3o recomendada",peso:15,obtido:15*(S?S.pontos:0)},{id:"cobertura",nome:"Ensaios que discriminam",peso:10,obtido:i.length?10*$/i.length:10,comentario:`${$} de ${i.length}`},{id:"desnecessarios",nome:"Sem ensaios desnecess\xE1rios",peso:7.5,obtido:p.length?7.5*(1-R/Math.max(1,A.length)):0,comentario:`${R} pedido(s)`},{id:"dias",nome:"Tempo da investiga\xE7\xE3o",peso:7.5,obtido:u>0?7.5*Math.min(1,q/u):0,comentario:`${u} dia(s); m\xEDnimo ${q}`}];return{total:g.reduce((n,m)=>n+m.obtido,0),criterios:g,faltaram:v.filter(n=>!E.includes(n))}}var X="#8f9caa",z="#2e3a47",J=a=>{let e=Math.sin(a*127.1+311.7)*43758.5453;return e-Math.floor(e)-.5},O=(a,e,o)=>Math.exp(-.5*((a-e)/o)**2),Y={drx:{x0:5,x1:32,rot:"2\u03B8 (\xB0)",yRot:"intensidade (u.a.)",ticks:[5,10,15,20,25,30],y:(a,e,o,s)=>o*1.15+.03+.012*J(s+o*977)+a.reduce((l,[p,t])=>l+t/100*O(e,p,.11),0)},dsc:{x0:25,x1:250,rot:"temperatura (\xB0C)",yRot:"fluxo de calor (endo \u2193)",ticks:[50,100,150,200,250],y:(a,e)=>-6e-4*e-a.reduce((o,[s,l,p])=>o+l/100/p*O(e,s,p),0)},tga:{x0:25,x1:300,rot:"temperatura (\xB0C)",yRot:"massa (%)",ticks:[50,100,150,200,250,300],yTicks:!0,y:(a,e)=>100-a.reduce((o,[s,l,p])=>o+l/(1+Math.exp(-(e-s)/(p/4))),0)},psd:{x0:-1,x1:3,log:!0,rot:"tamanho (\xB5m)",yRot:"volume",ticks:[-1,0,1,2,3],y:(a,e)=>a.reduce((o,[s,l,p])=>o+l*O(e,Math.log10(s),Math.log10(p))/Math.log10(p),0)}};function N(a,e,o){let s=Y[e.tipo],l=window.devicePixelRatio||1,p=a.clientWidth,t=a.clientHeight;a.width=p*l,a.height=t*l;let i=a.getContext("2d");i.setTransform(l,0,0,l,0,0),i.clearRect(0,0,p,t);let A=(d,x=400)=>{i.font=`${x} ${d}px "Segoe UI",system-ui,sans-serif`},$=s.yTicks?44:22,R=20,u=30,q=40,L=p-$-R,f=t-u-q,v=400,k=Array.from({length:v+1},(d,x)=>s.x0+(s.x1-s.x0)*x/v),E=o.map((d,x)=>k.map((P,j)=>s.y(e.dados[d.id],P,x,j))),M=E.flat(),b=Math.min(...M),S=Math.max(...M),g=(S-b)*.06,n=d=>$+(d-s.x0)/(s.x1-s.x0)*L,m=d=>u+f-(d-b+g)/(S-b+2*g)*f;i.strokeStyle=z,i.lineWidth=1,A(12),i.fillStyle=X,i.textAlign="center";for(let d of s.ticks)i.beginPath(),i.moveTo(n(d),u),i.lineTo(n(d),u+f),i.stroke(),i.fillText(s.log?String(10**d).replace(".",","):d,n(d),u+f+16);if(i.fillText(s.rot,$+L/2,t-6),s.yTicks){i.textAlign="right";for(let d of[100,80,60,40])d>=b-g&&d<=S+g&&i.fillText(d,$-6,m(d)+4)}i.save(),i.translate(12,u+f/2),i.rotate(-Math.PI/2),i.textAlign="center",i.fillText(s.yRot,0,s.yTicks?-2:0),i.restore(),E.forEach((d,x)=>{i.strokeStyle=o[x].cor,i.lineWidth=2,i.beginPath(),d.forEach((P,j)=>j?i.lineTo(n(k[j]),m(P)):i.moveTo(n(k[j]),m(P))),i.stroke()});let w=$;A(13,600),i.textAlign="left";for(let d of o)i.fillStyle=d.cor,i.fillRect(w,12,16,3),i.fillText(d.nome,w+22,18),w+=30+i.measureText(d.nome).width}var y=JSON.parse(document.getElementById("conteudo").textContent),r=y.casos[0],_={discrimina:"Discrimina",apoia:"Apoia, sem decidir",desnecessario:"Desnecess\xE1rio"},T=a=>document.querySelector(a),W=a=>a.split(`
+`).join("<br>"),Q=({cab:a,linhas:e})=>`<div class="caso-tab"><table><thead><tr>${a.map(o=>`<th>${o}</th>`).join("")}</tr></thead><tbody>${e.map(o=>`<tr>${o.map((s,l)=>l?`<td>${s}</td>`:`<th scope="row">${s}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`;document.body.innerHTML=`
 <header class="topo">
-  <div class="marca"><a class="serie" href="index.html" title="Ver todos os equipamentos">${b.meta.serie}</a><h1>${b.meta.titulo}<small> \xB7 ${b.meta.subtitulo}</small></h1></div>
+  <div class="marca"><a class="serie" href="index.html" title="Ver todos os equipamentos">${y.meta.serie}</a><h1>${y.meta.titulo}<small> \xB7 ${y.meta.subtitulo}</small></h1></div>
 </header>
 <main class="casos" id="casos"></main>
-<footer class="rodape"><span>${b.meta.aviso}</span><span title="${b.meta.versao}">${b.meta.versao.split(" \xB7 ")[0]}</span></footer>`;var $=v("#casos"),c;function N(){c={pedidos:[],causa:null,resposta:null},H()}var R=s=>p.ensaios.find(a=>a.id===s),J=()=>c.pedidos.reduce((s,a)=>s+R(a).dias,0);function Y(s,a){return`<article class="caso-res" id="res-${s.id}">
-    <h3><span class="caso-ord">${a+1}</span>${s.nome}<span class="caso-dias">${s.dias} dia${s.dias>1?"s":""}</span></h3>
-    ${s.tipo==="cartao"?W(s.dados):`<canvas class="caso-graf" data-e="${s.id}" role="img" aria-label="${s.nome}: ${s.leitura}"></canvas>`}
-    <p>${s.leitura}</p>
-    ${s.modulo?`<a class="caso-mod" href="${s.modulo.href}">Entender a t\xE9cnica: ${s.modulo.nome}</a>`:""}
-  </article>`}function _(){$.querySelectorAll("canvas.caso-graf").forEach(s=>{let a=R(s.dataset.e);new ResizeObserver(()=>O(s,a,p.amostras)).observe(s)})}function H(){let s=p.email;$.innerHTML=`<div class="caso-col">
-    <p class="caso-intro">Voc\xEA recebeu o e-mail abaixo. Pe\xE7a os ensaios que achar necess\xE1rios, na ordem que quiser; cada um custa dias. Quando tiver uma conclus\xE3o, responda ao solicitante.</p>
+<footer class="rodape"><span>${y.meta.aviso}</span><span title="${y.meta.versao}">${y.meta.versao.split(" \xB7 ")[0]}</span></footer>`;var h=T("#casos"),c;function U(){c={pedidos:[],causa:null,acao:null,citados:[]},B()}var D=a=>r.ensaios.find(e=>e.id===a),G=()=>c.pedidos.reduce((a,e)=>a+D(e).dias,0);function K(a,e){return`<article class="caso-res" id="res-${a.id}">
+    <h3><span class="caso-ord">${e+1}</span>${a.nome}<span class="caso-dias">${a.dias} dia${a.dias>1?"s":""}</span></h3>
+    ${a.tipo==="cartao"?Q(a.dados):`<canvas class="caso-graf" data-e="${a.id}" role="img" aria-label="${a.nome}: ${a.leitura}"></canvas>`}
+    <p>${a.leitura}</p>
+    ${a.modulo?`<a class="caso-mod" href="${a.modulo.href}">Entender a t\xE9cnica: ${a.modulo.nome}</a>`:""}
+  </article>`}function Z(){h.querySelectorAll("canvas.caso-graf").forEach(a=>{let e=D(a.dataset.e);new ResizeObserver(()=>N(a,e,r.amostras)).observe(a)})}function B(){let a=r.email;h.innerHTML=`<div class="caso-col">
+    <p class="caso-intro">Voc\xEA recebeu o e-mail abaixo. Pe\xE7a os ensaios que achar necess\xE1rios, na ordem que quiser; cada um custa dias e gera achados. No retorno, voc\xEA s\xF3 poder\xE1 citar os achados que tiver.</p>
     <article class="caso-email">
-      <dl><dt>De</dt><dd>${s.de}</dd><dt>Para</dt><dd>${s.para}</dd><dt>Assunto</dt><dd><b>${s.assunto}</b></dd></dl>
-      ${s.corpo.slice(0,-1).map(a=>`<p>${B(a)}</p>`).join("")}
-      ${W(s.tabela)}
-      <p>${B(s.corpo.at(-1))}</p>
+      <dl><dt>De</dt><dd>${a.de}</dd><dt>Para</dt><dd>${a.para}</dd><dt>Assunto</dt><dd><b>${a.assunto}</b></dd></dl>
+      ${a.corpo.slice(0,-1).map(e=>`<p>${W(e)}</p>`).join("")}
+      ${Q(a.tabela)}
+      <p>${W(a.corpo.at(-1))}</p>
     </article>
     <h2>Ensaios</h2>
-    <div class="caso-ensaios">${p.ensaios.map(a=>`<button class="btn" data-e="${a.id}" ${c.pedidos.includes(a.id)?"disabled":""}>${a.nome}<small>${a.dias} dia${a.dias>1?"s":""}${c.pedidos.includes(a.id)?" \xB7 pedido":""}</small></button>`).join("")}</div>
-    <div id="caso-resultados">${c.pedidos.map((a,t)=>Y(R(a),t)).join("")}</div>
-    <div class="caso-barra"><span>${c.pedidos.length} ensaio(s) \xB7 ${J()} dia(s)</span><button class="btn primario" id="concluir">Responder ao solicitante</button></div>
-  </div>`,$.querySelectorAll(".caso-ensaios button").forEach(a=>a.addEventListener("click",()=>{let t=a.dataset.e;c.pedidos.includes(t)||(c.pedidos.push(t),H(),document.getElementById("res-"+t).scrollIntoView({behavior:"smooth",block:"start"}))})),v("#concluir").addEventListener("click",G),_()}function G(){$.innerHTML=`<div class="caso-col">
-    <h2>Qual \xE9 a causa?</h2>
-    <fieldset class="caso-op">${p.hipoteses.map(a=>`<label><input type="radio" name="causa" value="${a.id}" ${c.causa===a.id?"checked":""}> ${a.texto}</label>`).join("")}</fieldset>
-    <h2>Qual retorno voc\xEA envia a ${p.email.de.split(" \xB7 ")[0]}?</h2>
-    <fieldset class="caso-op">${p.respostas.map(a=>`<label><input type="radio" name="resposta" value="${a.id}" ${c.resposta===a.id?"checked":""}> ${a.texto}</label>`).join("")}</fieldset>
+    <div class="caso-ensaios">${r.ensaios.map(e=>`<button class="btn" data-e="${e.id}" ${c.pedidos.includes(e.id)?"disabled":""}>${e.nome}<small>${e.dias} dia${e.dias>1?"s":""}${c.pedidos.includes(e.id)?" \xB7 pedido":""}</small></button>`).join("")}</div>
+    <div id="caso-resultados">${c.pedidos.map((e,o)=>K(D(e),o)).join("")}</div>
+    <div class="caso-barra"><span>${c.pedidos.length} ensaio(s) \xB7 ${G()} dia(s)</span><button class="btn primario" id="concluir">Responder ao solicitante</button></div>
+  </div>`,h.querySelectorAll(".caso-ensaios button").forEach(e=>e.addEventListener("click",()=>{let o=e.dataset.e;c.pedidos.includes(o)||(c.pedidos.push(o),B(),document.getElementById("res-"+o).scrollIntoView({behavior:"smooth",block:"start"}))})),T("#concluir").addEventListener("click",aa),Z()}var C=r.email.de.split(" \xB7 ")[0];function V(){let a=r.hipoteses.find(s=>s.id===c.causa),e=r.acoes.find(s=>s.id===c.acao),o=I(r,c.pedidos).filter(s=>c.citados.includes(s.id));return`<article class="caso-email"><dl><dt>De</dt><dd>Pr\xE9-Formula\xE7\xE3o</dd><dt>Para</dt><dd>${r.email.de}</dd><dt>Assunto</dt><dd><b>Re: ${r.email.assunto}</b></dd></dl>
+    <p>Ol\xE1, ${C.split(" ")[0]}.</p>
+    <p><b>Conclus\xE3o:</b> ${a?a.texto:'<span class="caso-falta">escolha a causa</span>'}.</p>
+    <p><b>Evid\xEAncias:</b></p>${o.length?`<ul>${o.map(s=>`<li>${s.texto}</li>`).join("")}</ul>`:'<p class="caso-falta">nenhuma citada</p>'}
+    <p><b>Recomenda\xE7\xE3o:</b> ${e?e.texto:'<span class="caso-falta">escolha a a\xE7\xE3o</span>'}</p>
+    <p>Abra\xE7o,<br>Pr\xE9-Formula\xE7\xE3o</p></article>`}function aa(){let a=[["Do e-mail",r.email.achados],...r.ensaios.filter(o=>c.pedidos.includes(o.id)).map(o=>[o.nome,o.achados])];h.innerHTML=`<div class="caso-col">
+    <h2>1. Qual \xE9 a causa?</h2>
+    <fieldset class="caso-op">${r.hipoteses.map(o=>`<label><input type="radio" name="causa" value="${o.id}" ${c.causa===o.id?"checked":""}> ${o.texto}</label>`).join("")}</fieldset>
+    <h2>2. Que evid\xEAncias voc\xEA cita?</h2>
+    <p class="caso-intro">S\xF3 aparecem os achados do e-mail e dos ensaios que voc\xEA pediu.</p>
+    ${a.map(([o,s])=>`<fieldset class="caso-op"><legend>${o}</legend>${s.map(l=>`<label><input type="checkbox" name="citados" value="${l.id}" ${c.citados.includes(l.id)?"checked":""}> ${l.texto}</label>`).join("")}</fieldset>`).join("")}
+    <h2>3. O que voc\xEA recomenda?</h2>
+    <fieldset class="caso-op">${r.acoes.map(o=>`<label><input type="radio" name="acao" value="${o.id}" ${c.acao===o.id?"checked":""}> ${o.texto}</label>`).join("")}</fieldset>
+    <h2>Seu retorno a ${C}</h2>
+    <div id="previa">${V()}</div>
     <div class="caso-barra"><button class="btn" id="voltar">Voltar \xE0 investiga\xE7\xE3o</button><button class="btn primario" id="enviar" disabled>Enviar retorno</button></div>
-  </div>`;let s=()=>{v("#enviar").disabled=!(c.causa&&c.resposta)};$.querySelectorAll("input[type=radio]").forEach(a=>a.addEventListener("change",()=>{c[a.name]=a.value,s()})),s(),v("#voltar").addEventListener("click",H),v("#enviar").addEventListener("click",K),$.scrollTop=0}function K(){let s=V(p,{ensaios:c.pedidos,causa:c.causa,resposta:c.resposta}),a=e=>e.toLocaleString("pt-BR",{maximumFractionDigits:1}),t=c.causa===p.causa,i=p.respostas.find(e=>e.id===c.resposta),d=p.ensaios.filter(e=>e.papel==="discrimina"&&!c.pedidos.includes(e.id)),r=e=>`<li><b>${e.nome}</b> <span class="caso-papel ${e.papel}">${F[e.papel]}</span><br>${e.interpretacao}</li>`;$.innerHTML=`<div class="caso-col">
-    <div class="caso-nota"><span>${a(s.total)}</span>/100</div>
-    <table class="caso-crit"><tbody>${s.criterios.map(e=>`<tr><th scope="row">${e.nome}${e.comentario?`<small>${e.comentario}</small>`:""}</th><td>${a(e.obtido)} / ${e.peso}</td></tr>`).join("")}</tbody></table>
+  </div>`;let e=()=>{T("#enviar").disabled=!(c.causa&&c.acao),T("#previa").innerHTML=V()};h.querySelectorAll("input").forEach(o=>o.addEventListener("change",()=>{o.name==="citados"?c.citados=[...h.querySelectorAll("input[name=citados]:checked")].map(s=>s.value):c[o.name]=o.value,e()})),e(),T("#voltar").addEventListener("click",B),T("#enviar").addEventListener("click",ea),h.scrollTop=0}function ea(){let a=F(r,{ensaios:c.pedidos,causa:c.causa,acao:c.acao,citados:c.citados}),e=t=>t.toLocaleString("pt-BR",{maximumFractionDigits:1}),o=c.causa===r.causa,s=r.acoes.find(t=>t.id===c.acao),l=r.ensaios.filter(t=>t.papel==="discrimina"&&!c.pedidos.includes(t.id)),p=t=>`<li><b>${t.nome}</b> <span class="caso-papel ${t.papel}">${_[t.papel]}</span><br>${t.interpretacao}</li>`;h.innerHTML=`<div class="caso-col">
+    <div class="caso-nota"><span>${e(a.total)}</span>/100</div>
+    <table class="caso-crit"><tbody>${a.criterios.map(t=>`<tr><th scope="row">${t.nome}${t.comentario?`<small>${t.comentario}</small>`:""}</th><td>${e(t.obtido)} / ${e(t.peso)}</td></tr>`).join("")}</tbody></table>
     <h2>Causa</h2>
-    <p class="${t?"caso-ok":"caso-erro"}">${t?"Correta":"N\xE3o era essa"}: ${p.hipoteses.find(e=>e.id===p.causa).texto}.</p>
+    <p class="${o?"caso-ok":"caso-erro"}">${o?"Correta":"N\xE3o era essa"}: ${r.hipoteses.find(t=>t.id===r.causa).texto}.</p>
+    ${o&&a.faltaram.length?`<p>Faltou evid\xEAncia para ${a.faltaram.map(t=>t.nome).join(" e para ")}.</p>`:""}
     <h2>Seu retorno</h2>
-    <p>${i.comentario}</p>
+    ${V()}
+    <h2>Resposta de ${C}</h2>
+    <article class="caso-email"><p>${s.carla}</p><p>${C}</p></article>
     <h2>O que cada ensaio pedido mostrava</h2>
-    <ul class="caso-interp">${c.pedidos.map(e=>r(R(e))).join("")||"<li>Voc\xEA respondeu sem pedir ensaios.</li>"}</ul>
-    ${d.length?`<h2>Ensaios que discriminavam e n\xE3o foram pedidos</h2><ul class="caso-interp">${d.map(r).join("")}</ul>`:""}
+    <ul class="caso-interp">${c.pedidos.map(t=>p(D(t))).join("")||"<li>Voc\xEA respondeu sem pedir ensaios.</li>"}</ul>
+    ${l.length?`<h2>Ensaios que discriminavam e n\xE3o foram pedidos</h2><ul class="caso-interp">${l.map(p).join("")}</ul>`:""}
     <h2>Caminho m\xEDnimo</h2>
-    <p>${p.ensaios.filter(e=>e.papel==="discrimina").map(e=>e.nome).join(", ")}: ${w(p)} dias.</p>
+    <p>${r.ensaios.filter(t=>t.papel==="discrimina").map(t=>t.nome).join(", ")}: ${H(r)} dias.</p>
     <div class="caso-barra"><button class="btn primario" id="denovo">Tentar de novo</button></div>
-  </div>`,v("#denovo").addEventListener("click",N),$.scrollTop=0}N();})();
+  </div>`,T("#denovo").addEventListener("click",U),h.scrollTop=0}U();})();
 
 </script>
 </body>
