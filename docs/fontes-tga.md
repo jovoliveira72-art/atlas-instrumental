@@ -13,5 +13,6 @@ Informações de uso diário relatadas por quem opera o equipamento, sem identif
 ## Escolhas do simulador (não vêm das fontes)
 - Todas as amostras, exceto o oxalato de cálcio, são fictícias. A amostra A imita, sem dados reais, o perfil de um relatório de caracterização (cerca de 1% de umidade, fusão perto de 228 °C e decomposição logo depois).
 - Forma sigmoide das etapas, deslocamento com a taxa, atraso térmico pela massa, efeito da tampa, tamanho do empuxo sem branco, ruído, sinal DSC simultâneo e queima do resíduo em ar.
+- Etapa "por que o degrau tem forma de S": cinética de primeira ordem (Arrhenius) com energia de ativação e fator pré-exponencial escolhidos para o pico da DTG ficar perto de 112 °C a 10 °C/min; o deslocamento com a taxa segue do modelo, não de dados reais.
 - Tolerância de ±0,3% para dizer que uma perda "bate" com um hidrato, na etapa de estequiometria.
 - 3D: medidas aproximadas e interior esquemático (haste, escudos, balança); a abertura no carrossel por onde a pinça desce até o sensor é uma interpretação das fotos; massas do visor fictícias.

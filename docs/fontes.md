@@ -97,3 +97,6 @@ Use esta lista para revisar. Os manuais citados estão em `materiais/`.
 ## v0.23 — Ajuda nos parâmetros do laboratório
 - Cada campo do laboratório ganhou um "i" com um resumo de como o parâmetro afeta a curva (mouse no computador, toque no celular), com textos próprios para a via úmida e a seca.
 - Os textos descrevem as regras que o simulador já usa e que estão documentadas acima: faixas de obscuração (MAN0675, tab. 11.1), bolhas por tensoativo e falta de degaseificação (MAN0479 §4.3), limite de 600 µm do modo pó fino (MAN0675 §9.10.3), Fraunhofer impreciso abaixo de ~50 µm. O limiar de Dv90 ≈ 150 µm da microbandeja é escolha do simulador e está marcado assim no texto.
+
+## Etapa "Por que o resultado é em volume"
+Exemplo didático escolhido pelo projeto (1000 partículas de 1 µm e uma partícula grande); a relação volume ∝ d³ e a distribuição em volume da difração laser seguem a ISO 13320. Os picos são desenhos ilustrativos, não saídas do software.
