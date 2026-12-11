@@ -122,3 +122,13 @@ O difratograma do laboratório é desenhado à medida que o feixe avança, sincr
 - A posição de medida passou a ser o furo de trás do trocador (o centro da roda fica na frente), como nas fotos.
 - Em repouso, os braços ficam em 2θ ≈ 60°, como nas fotos. Pode ser só a posição em que pararam.
 - Preparo do porta-amostra (foto): pó bem compactado, rente à borda e sem pó nas paredes e na borda do anel.
+
+## v0.12 — Boas práticas de preparo da amostra
+- O passo "Encher na altura certa" agora explica por que a altura desloca os picos (superfície fora do círculo de medida) e corrige a fórmula: Δ2θ = 2·s·cosθ/R sai em radianos. Um "morrinho" de 0,1 mm desloca cerca de 0,08° em ângulo baixo.
+- Passo novo, "Compactar e nivelar: o que muda na leitura", com botões para quatro preparos: bem preparado, solto, prensado demais e superfície irregular.
+- Física padrão: deslocamento por transparência Δ2θ = −sen2θ/(2·μ·R), com efeito máximo perto de 90°; orientação preferencial muda as intensidades e não as posições; rugosidade tira mais intensidade em ângulo baixo.
+- Escolhas do simulador (ilustrativas): μ efetivo de 0,5 mm⁻¹ (compactado) e 0,3 mm⁻¹ (solto) para um pó orgânico; fatores de intensidade e largura de cada preparo.
+- Pendente de revisão técnica: a sequência de boa prática (encher acima, pressão leve com lâmina de vidro, raspar numa só direção) segue a prática geral de carga frontal; confirmar com o procedimento do laboratório.
+- Texto do passo de preparo dividido: dois pontos fixos sobre a interação feixe–amostra (atenuação I = I₀·e^(−μx); só difratam planos paralelos à superfície em Bragg–Brentano) e um quadro que muda conforme o preparo escolhido (`interativo.textos`, recurso genérico da jornada).
+- Profundidades citadas são ordens de grandeza (metade do sinal = ln2·senθ/(2μ)): orgânico compactado com μ ≈ 0,5 mm⁻¹ → ~0,1 mm; corindo μ ≈ 125 cm⁻¹ → ~10 µm. Pendente de revisão técnica.
+- Laboratório: "Compactação na cavidade" passou de 2 para 4 opções (bem preparado, solto, prensado demais, superfície irregular). O pó solto aplica a transparência acima (μ 0,5 → 0,3 mm⁻¹), largura × 1,6 e intensidade × 0,65; a superfície irregular multiplica a intensidade por 1 − 0,5·e^(−2θ/15) (ilustrativo). O desvio da checagem da USP <941> inclui a transparência. Diagnósticos novos: `solto` e `irregular`.
