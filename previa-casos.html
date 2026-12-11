@@ -2695,6 +2695,26 @@ table.dv td.desvio { font-size: 15px; }
 .info-campo:hover .info-txt, .info-btn:focus-visible + .info-txt, .info-campo.aberto .info-txt { display: block; }
 .campo.check { display: flex; align-items: center; flex-wrap: wrap; }
 
+
+/* seletor de equipamento no cabeçalho */
+.serie-n { color: var(--suave); opacity: .8; }
+.trocar { position: relative; border: 0; background: none; padding: 0; margin: 0; }
+.trocar > summary { width: max-content; max-width: 100%; }
+.trocar > summary { list-style: none; display: flex; align-items: center; gap: 6px; cursor: pointer; border-radius: 6px; padding: 1px 6px 1px 0; }
+.trocar > summary::-webkit-details-marker { display: none; }
+.trocar > summary:hover h1, .trocar[open] > summary h1 { color: #fff; }
+.trocar > summary:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+.trocar .seta { width: 14px; height: 14px; flex: none; color: var(--suave); transition: transform .15s; }
+.trocar[open] .seta { transform: rotate(180deg); }
+.trocar-lista { position: absolute; top: calc(100% + 10px); left: 0; z-index: 40; min-width: 300px; display: grid; gap: 4px; padding: 10px; background: var(--painel); border: 1px solid var(--linha); border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+.trocar-grupo { display: grid; padding: 6px 0 4px; }
+.trocar-grupo + .trocar-grupo { border-top: 1px solid var(--linha); }
+.trocar-grupo > span { font: 600 13px var(--din); color: var(--cor); padding: 2px 10px 4px; }
+.trocar-lista a { color: var(--texto); text-decoration: none; padding: 8px 10px; border-radius: 6px; font-size: 15px; min-height: 36px; display: flex; align-items: center; }
+.trocar-lista a:hover, .trocar-lista a:focus-visible { background: var(--painel-2); outline: none; }
+.trocar-lista a[aria-current="page"] { box-shadow: inset 3px 0 0 var(--cor); background: var(--painel-2); }
+.trocar-lista .trocar-inicio { border-top: 1px solid var(--linha); border-radius: 0 0 6px 6px; color: var(--suave); margin-top: 2px; }
+@media (max-width: 900px) { .trocar-lista { position: fixed; left: 10px; right: 10px; top: calc(var(--topo-h, 60px) - 4px); min-width: 0; } .trocar-lista a { min-height: 44px; } }
 /* ---------- estudos de caso ---------- */
 main.casos { overflow-y: auto; }
 .caso-col { max-width: 860px; margin: 0 auto; padding: 20px 20px 40px; }
