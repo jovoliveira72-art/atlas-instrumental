@@ -412,7 +412,7 @@
         "id": "u2",
         "anim": "enchimento",
         "titulo": "Encher, degaseificar e alinhar",
-        "texto": "O tanque é cheio até a luz piscar. Com a opção Degas after fill, o agitador gira por um instante para soltar as bolhas das paredes e depois para, deixando que elas subam. Em seguida o sistema alinha o feixe no detector central.",
+        "texto": "O tanque é cheio até o sensor de nível indicar que está cheio. Com a opção Degas after fill, o agitador gira por um instante para soltar as bolhas das paredes e depois para, deixando que elas subam. Em seguida o sistema alinha o feixe no detector central.",
         "pontos": [
           "O nível certo importa: cheio demais, o excesso vai para o ladrão e leva partículas; vazio demais, o sistema puxa ar.",
           "Dispersante guardado frio ou sob pressão libera gás quando aquece. Deixe-o em temperatura ambiente antes de usar.",
@@ -512,9 +512,9 @@
         "software": "Stirrer speed (rpm), Ultrasound percentage, Ultrasound mode e duração; opções Degas after ultrasound e Align after ultrasound.",
         "erros": [
           "Configurar a potência e deixar o modo em Nenhum.",
-          "Usar ultrassom forte em material frágil sem ter feito a titulação."
+          "Usar ultrassom forte em material frágil sem antes testar energias crescentes."
         ],
-        "aprofundar": "Aglomerado não é a mesma coisa que partícula. O método precisa definir o que quer medir, e é a titulação de energia que mostra onde está essa fronteira.",
+        "aprofundar": "Aglomerado não é a mesma coisa que partícula. O método precisa definir o que quer medir, e é a curva de energia (medir com energias crescentes e ver onde o resultado estabiliza) que mostra onde está essa fronteira.",
         "pergunta": {
           "q": "O método está com ultrassom em 80% e modo \"Nenhum\". Quanto ultrassom é aplicado?",
           "opcoes": [
@@ -643,7 +643,7 @@
           "Opaca (Fraunhofer): supõe partícula opaca e muito maior que o comprimento de onda. Dispensa o IR, mas para partículas pequenas ou transparentes os erros se aproximam de 30%.",
           "Dá para reanalisar o mesmo registro com outro modelo ou outras propriedades ópticas, sem medir de novo."
         ],
-        "software": "Particle type: Non-spherical, Spherical ou Opaque particle (Fraunhofer approximation). Analysis model: General Purpose (a maioria das amostras) ou Narrow Purpose (modas estreitas). Na tela de registros, o Optical property optimizer testa propriedades ópticas sem gerar registros novos.",
+        "software": "Particle type: Non-spherical, Spherical ou Opaque particle (Fraunhofer approximation). Analysis model: General Purpose (a maioria das amostras) ou Narrow Purpose (modas estreitas).",
         "erros": [
           "Usar Fraunhofer em partícula pequena e transparente só porque \"não precisa de IR\".",
           "Usar o modo esférico para pó moído.",
@@ -651,7 +651,7 @@
         ],
         "aprofundar": "Pela ISO 13320, a aproximação de Fraunhofer só vale para partículas mais de 40 vezes maiores que o comprimento de onda (cerca de 25 µm com o laser He-Ne), e o software recomenda Mie abaixo de 50 µm. Referências de absorção do manual: 0 para esferas (látex, vidro), 0,001 para emulsões, 0,01 para pós cristalinos moídos com alguma transparência, 0,1 para pós levemente coloridos e 1 ou mais para pós muito coloridos ou metálicos.",
         "pergunta": {
-          "q": "Um API micronizado (Dv50 ≈ 5 µm), cristalino e transparente. Qual tipo de partícula usar?",
+          "q": "Um IFA micronizado (Dv50 ≈ 5 µm), cristalino e transparente. Qual tipo de partícula usar?",
           "opcoes": [
             "Não esférica, com IR e absorção adequados",
             "Opaca (Fraunhofer), porque dispensa o IR",
@@ -678,14 +678,14 @@
         "id": "u9",
         "anim": "inversao",
         "titulo": "Do padrão ao tamanho: o modelo óptico",
-        "texto": "O software procura a distribuição de tamanhos cujo padrão previsto melhor reproduz o padrão medido. Para isso, precisa das propriedades ópticas. Mude o índice de refração e veja o ajuste piorar (aqui, o valor correto é 1,59).",
+        "texto": "Com o tipo de partícula escolhido, o software procura a distribuição de tamanhos cujo padrão previsto melhor reproduz o padrão medido. No modelo de Mie, isso depende das propriedades ópticas. Mude o índice de refração e veja o ajuste piorar (aqui, o valor correto é 1,59).",
         "pontos": [
-          "Mie usa o índice de refração e a absorção da partícula, além do índice do dispersante.",
-          "Fraunhofer dispensa as propriedades ópticas, mas é impreciso abaixo de 50 µm e para partículas transparentes.",
-          "O modo não esférico é o indicado para materiais moídos ou irregulares.",
-          "O software alerta quando o resíduo passa de 3%; o resíduo e o resíduo ponderado devem ter valores parecidos."
+          "Mie precisa do índice de refração e da absorção da partícula, além do índice do dispersante.",
+          "O índice vem da literatura ou de medida; a absorção, da cor e da transparência do pó (valores de referência na etapa anterior).",
+          "O resíduo mostra quanto o padrão calculado difere do medido: o software alerta acima de 3%, e o resíduo e o resíduo ponderado devem ter valores parecidos.",
+          "Teste a sensibilidade: reanalise o mesmo registro com índices vizinhos. Se o resultado muda muito, a escolha precisa de justificativa escrita."
         ],
-        "software": "Particle type (não esférico, esférico, Fraunhofer); Material properties (IR, absorção e IR na luz azul); Analysis model (General Purpose).",
+        "software": "Material properties (IR, absorção e IR na luz azul). Na tela de registros, o Optical property optimizer testa propriedades ópticas sem gerar registros novos.",
         "erros": [
           "Copiar o IR de outro material sem justificativa.",
           "Ignorar um resíduo alto porque \"a curva parece boa\"."
@@ -716,7 +716,7 @@
         "titulo": "Resultado e qualidade dos dados",
         "texto": "A curva mostra a fração do volume da amostra em cada faixa de tamanho. Dv10, Dv50 e Dv90 são os tamanhos abaixo dos quais estão 10%, 50% e 90% do volume.",
         "pontos": [
-          "É uma distribuição em volume de esferas equivalentes.",
+          "É uma distribuição em volume de esferas equivalentes (esferas que espalhariam a luz do mesmo jeito que a partícula).",
           "Antes de reportar, confira obscuração, resíduo e repetibilidade.",
           "O software compara as repetições com as recomendações da ISO 13320 (mínimo de 5 medições) e da USP <429> (mínimo de 6)."
         ],
@@ -985,14 +985,14 @@
         ],
         "aprofundar": "Os dois existem em aço inox e em cerâmica. A cerâmica, identificada por anéis usinados no corpo e no tubo, é para materiais abrasivos, como cimento. Os tubos do venturi devem ser trocados pelo menos a cada três meses, conforme a amostra. O pó que se acumula no cone, no bocal e no tubo só atrapalha quando começa a restringir o fluxo de ar: passe esferas de vidro grossas de vez em quando ou limpe o cone com uma escova.",
         "pergunta": {
-          "q": "No venturi de alta energia, um pó de cristais frágeis dá d50 menor a cada aumento de pressão, sem formar platô. O que testar primeiro?",
+          "q": "No venturi de alta energia, um pó de cristais frágeis dá Dv50 menor a cada aumento de pressão, sem formar platô. O que testar primeiro?",
           "opcoes": [
-            "Trocar para o venturi padrão e refazer a titulação",
+            "Trocar para o venturi padrão e refazer a curva de pressão",
             "Aumentar a pressão até estabilizar",
             "Trocar a bandeja"
           ],
           "correta": 0,
-          "explica": "Queda contínua sem platô indica quebra de partículas. O padrão não tem choque direto contra a parede e é o indicado para frágeis; a titulação precisa ser refeita com ele."
+          "explica": "Queda contínua sem platô indica quebra de partículas. O padrão não tem choque direto contra a parede e é o indicado para frágeis; a curva de pressão precisa ser refeita com ele."
         },
         "interativo": {
           "rot": "Venturi",
@@ -1015,15 +1015,15 @@
         "pontos": [
           "A pressão vai de 0 a 4 bar, em passos de 0,1.",
           "Pressões baixas costumam ser melhores para partículas finas ou frágeis; pressões altas, para aglomerados ou partículas metálicas.",
-          "A pressão certa vem da titulação: é o platô antes de começar a quebra.",
-          "A titulação vale para um venturi: trocou de venturi, refaça a titulação."
+          "A pressão certa vem da curva de pressão (medir com pressões crescentes): é o platô antes de começar a quebra.",
+          "A curva vale para um venturi: trocou de venturi, refaça a curva."
         ],
         "software": "Air pressure (bar) no método.",
         "erros": [
           "Usar o venturi de alta energia em material frágil.",
           "Copiar a pressão do método de outro produto."
         ],
-        "aprofundar": "Na titulação, um Dv50 que cai e depois forma um platô mostra a desaglomeração. Um Dv50 que continua caindo mostra que a pressão já está quebrando as partículas.",
+        "aprofundar": "Na curva de pressão, um Dv50 que cai e depois forma um platô mostra a desaglomeração. Um Dv50 que continua caindo mostra que a pressão já está quebrando as partículas.",
         "pergunta": {
           "q": "Aumentando a pressão, o Dv50 cai sem parar e não forma platô. O que isso sugere?",
           "opcoes": [
@@ -1115,7 +1115,7 @@
           "Opaca (Fraunhofer): supõe partícula opaca e muito maior que o comprimento de onda. Dispensa o IR, mas para partículas pequenas ou transparentes os erros se aproximam de 30%.",
           "Dá para reanalisar o mesmo registro com outro modelo ou outras propriedades ópticas, sem medir de novo."
         ],
-        "software": "Particle type: Non-spherical, Spherical ou Opaque particle (Fraunhofer approximation). Analysis model: General Purpose (a maioria das amostras) ou Narrow Purpose (modas estreitas). Na tela de registros, o Optical property optimizer testa propriedades ópticas sem gerar registros novos.",
+        "software": "Particle type: Non-spherical, Spherical ou Opaque particle (Fraunhofer approximation). Analysis model: General Purpose (a maioria das amostras) ou Narrow Purpose (modas estreitas).",
         "erros": [
           "Usar Fraunhofer em partícula pequena e transparente só porque \"não precisa de IR\".",
           "Usar o modo esférico para pó moído.",
@@ -1123,7 +1123,7 @@
         ],
         "aprofundar": "Pela ISO 13320, a aproximação de Fraunhofer só vale para partículas mais de 40 vezes maiores que o comprimento de onda (cerca de 25 µm com o laser He-Ne), e o software recomenda Mie abaixo de 50 µm. Referências de absorção do manual: 0 para esferas (látex, vidro), 0,001 para emulsões, 0,01 para pós cristalinos moídos com alguma transparência, 0,1 para pós levemente coloridos e 1 ou mais para pós muito coloridos ou metálicos.",
         "pergunta": {
-          "q": "Um API micronizado (Dv50 ≈ 5 µm), cristalino e transparente. Qual tipo de partícula usar?",
+          "q": "Um IFA micronizado (Dv50 ≈ 5 µm), cristalino e transparente. Qual tipo de partícula usar?",
           "opcoes": [
             "Não esférica, com IR e absorção adequados",
             "Opaca (Fraunhofer), porque dispensa o IR",
@@ -1150,14 +1150,14 @@
         "id": "s8",
         "anim": "inversao",
         "titulo": "Do padrão ao tamanho: o modelo óptico",
-        "texto": "O software procura a distribuição de tamanhos cujo padrão previsto melhor reproduz o padrão medido. Para isso, precisa das propriedades ópticas. Mude o índice de refração e veja o ajuste piorar (aqui, o valor correto é 1,59).",
+        "texto": "Com o tipo de partícula escolhido, o software procura a distribuição de tamanhos cujo padrão previsto melhor reproduz o padrão medido. No modelo de Mie, isso depende das propriedades ópticas. Mude o índice de refração e veja o ajuste piorar (aqui, o valor correto é 1,59).",
         "pontos": [
-          "Mie usa o índice de refração e a absorção da partícula, além do índice do dispersante.",
-          "Fraunhofer dispensa as propriedades ópticas, mas é impreciso abaixo de 50 µm e para partículas transparentes.",
-          "O modo não esférico é o indicado para materiais moídos ou irregulares.",
-          "O software alerta quando o resíduo passa de 3%; o resíduo e o resíduo ponderado devem ter valores parecidos."
+          "Mie precisa do índice de refração e da absorção da partícula, além do índice do dispersante.",
+          "O índice vem da literatura ou de medida; a absorção, da cor e da transparência do pó (valores de referência na etapa anterior).",
+          "O resíduo mostra quanto o padrão calculado difere do medido: o software alerta acima de 3%, e o resíduo e o resíduo ponderado devem ter valores parecidos.",
+          "Teste a sensibilidade: reanalise o mesmo registro com índices vizinhos. Se o resultado muda muito, a escolha precisa de justificativa escrita."
         ],
-        "software": "Particle type (não esférico, esférico, Fraunhofer); Material properties (IR e absorção); Analysis model (General Purpose).",
+        "software": "Material properties (IR, absorção). Na tela de registros, o Optical property optimizer testa propriedades ópticas sem gerar registros novos.",
         "erros": [
           "Copiar o IR de outro material sem justificativa.",
           "Ignorar um resíduo alto porque \"a curva parece boa\"."
@@ -1188,7 +1188,7 @@
         "titulo": "Resultado, extração e qualidade",
         "texto": "A curva mostra a fração do volume da amostra em cada faixa de tamanho. Dv10, Dv50 e Dv90 são os tamanhos abaixo dos quais estão 10%, 50% e 90% do volume. Depois da célula, a extração a vácuo recolhe o pó.",
         "pontos": [
-          "É uma distribuição em volume de esferas equivalentes.",
+          "É uma distribuição em volume de esferas equivalentes (esferas que espalhariam a luz do mesmo jeito que a partícula).",
           "Antes de reportar, confira obscuração, resíduo e repetibilidade.",
           "O software compara as repetições com as recomendações da ISO 13320 (mínimo de 5 medições) e da USP <429> (mínimo de 6)."
         ],
@@ -1378,7 +1378,7 @@
   "diagnosticos": {
     "ok": "Condição adequada: a curva medida reproduz a distribuição real.",
     "aglomerados": "Aglomerados não desfeitos: aparecem como uma população de partículas grandes. Aumente a energia (ultrassom/pressão) ou melhore a molhabilidade.",
-    "quebra": "Energia excessiva: as partículas primárias estão sendo quebradas e surgem finos que não existem na amostra. Reduza a energia: o platô da titulação está antes deste ponto.",
+    "quebra": "Energia excessiva: as partículas primárias estão sendo quebradas e surgem finos que não existem na amostra. Reduza a energia: o platô da curva de energia está antes deste ponto.",
     "molhabilidade": "O dispersante não molha bem a amostra: o pó fica em grumos e o ultrassom rende menos. Considere tensoativo ou outro dispersante.",
     "dissolucao": "A amostra está se dissolvendo no dispersante: as partículas menores somem primeiro e a curva se desloca para grossos. Troque o dispersante (ou sature-o).",
     "sedimentacao": "Rotação baixa: as partículas grossas sedimentam no tanque e não chegam à célula. A cauda grossa (Dv90) é subestimada.",
@@ -1395,8 +1395,8 @@
     "modelo_forma": "O modelo esférico assume esferas perfeitas, mas as partículas desta amostra são irregulares. O ajuste piora e a curva ganha ondulações e modas que não existem. Para materiais moídos ou irregulares, o manual indica o modo não esférico.",
     "modelo_esferas": "A amostra é de esferas perfeitas, mas a análise usa o modo não esférico. A distribuição sai um pouco mais larga do que é. Para látex, microesferas ou emulsões, o manual indica o modo esférico.",
     "amostragem_umida": "Amostra grossa (Dv50 acima de 100 µm) com obscuração abaixo de 10%: o software recomenda adicionar mais amostra, porque poucas partículas grandes no feixe deixam o resultado pouco repetível.",
-    "aglomerados_venturi": "Sobraram aglomerados mesmo com pressão alta no venturi padrão. Se as partículas forem robustas, teste o venturi de alta energia, que acrescenta o choque contra a parede, e refaça a titulação de pressão.",
-    "quebra_venturi": "Partículas quebrando no venturi de alta energia: o impacto contra a parede fragmenta partículas frágeis. Teste o venturi padrão e refaça a titulação de pressão; se continuar, reduza a pressão."
+    "aglomerados_venturi": "Sobraram aglomerados mesmo com pressão alta no venturi padrão. Se as partículas forem robustas, teste o venturi de alta energia, que acrescenta o choque contra a parede, e refaça a curva de pressão.",
+    "quebra_venturi": "Partículas quebrando no venturi de alta energia: o impacto contra a parede fragmenta partículas frágeis. Teste o venturi padrão e refaça a curva de pressão; se continuar, reduza a pressão."
   },
   "laboratorio": {
     "intro": "Ajuste os parâmetros e veja o que acontece com a amostra (em cima) e com o resultado (embaixo). Tracejado: distribuição real. Linha cheia: o que o equipamento mediria.",

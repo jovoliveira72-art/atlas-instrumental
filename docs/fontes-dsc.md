@@ -4,7 +4,7 @@
 - **Discovery DSC Getting Started Guide (TA Instruments):** faixas dos resfriadores (RCS90: −90 a 550 °C), purga típica de 50 mL/min na célula e cerca de 300 mL/min de base, Gas 1 inerte, gás regulado em 140 kPa, avisos sobre hidrogênio e oxigênio (máximo 34 kPa), volume da célula, tampa revestida limitada a 400 °C e os tipos de calibração (T1, Tzero com safiras, constante da célula e temperatura com índio, capacidade calorífica, autosampler).
 - **Guia de preparo do local do DSC 25XX:** dimensões com o autosampler (61 × 53 × 51 cm).
 - **Guia de início com o TRIOS (laboratório de materiais da UC Santa Barbara):** reset do autosampler, bandeja sem posições de referência marcadas, quadro Sample, Edit Tray Configuration, Procedure, Running Queue, Start e análise.
-- **Índio:** fusão em 156,6 °C e 28,45 J/g.
+- **Índio:** fusão em 156,6 °C e 28,71 J/g.
 - **Fotos de divulgação do fabricante:** forma do gabinete, da célula, da bandeja, do braço e da prensa Tzero.
 
 ## Rotina de uso de um laboratório
